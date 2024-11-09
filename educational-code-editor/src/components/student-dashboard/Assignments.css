@@ -1,0 +1,83 @@
+.courseCode{
+    font-family: 'Patrick Hand';
+    font-size: 50px;
+    margin-left: 75px;
+    margin-top: 50px;
+}
+
+.container{
+    display:flex;
+}
+
+.sidebar{
+    display: flex; 
+    flex-direction: column;
+}
+
+.lessonsOption2{
+    font-family: 'Patrick Hand';
+    display: flex;
+    cursor: pointer;
+    justify-content: center;
+    align-items: center;
+    height: 40px;
+    width: 90px;
+    margin-top: 50px;
+    margin-left: 75px;
+    color: black;
+    font-size: 24px;
+}
+
+.assignmentsOption2{
+    font-weight: bold;
+    font-family: 'Patrick Hand';
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 40px;
+    width: 130px;
+    margin-top: 10px;
+    margin-left: 80px;
+    color: black;
+    font-size: 24px;
+}
+
+.assignmentsSection{
+    display:flex;
+    flex-wrap: wrap;
+    flex-direction:column;
+    width:1100px;
+    background-color:white;
+    margin-top: 50px;
+    margin-left: 100px;
+}
+
+.assignments{
+    display:flex;
+    flex-wrap: wrap;
+}
+
+.assignmentBox{
+    border:2px solid black;
+    border-radius: 7px;
+    width: 200px;
+    height:100px;
+    margin-left: 100px;
+    margin-bottom: 50px;
+    cursor: pointer;
+}
+
+.assignmentTitle{
+    width: 200px;
+    height: 50px;
+    font-family: Patrick Hand;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: white;
+    color: Black;
+    font-size: 24px;
+    font-weight: bold;
+    margin-top: 20px;
+}
