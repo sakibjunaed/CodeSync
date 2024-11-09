@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { FaChevronDown, FaChevronUp } from 'react-icons/fa';
 
-import NavBar from 'components/NavBar/NavBar';
+import NavBar from 'Components/NavBar/NavBar';
 
 import './CourseDetail.css';
 

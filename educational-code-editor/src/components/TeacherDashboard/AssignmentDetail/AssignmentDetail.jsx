@@ -1,7 +1,7 @@
 import React from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 
-import NavBar from 'components/NavBar/NavBar';
+import NavBar from 'Components/NavBar/NavBar';
 
 import './AssignmentDetail.css';
 
