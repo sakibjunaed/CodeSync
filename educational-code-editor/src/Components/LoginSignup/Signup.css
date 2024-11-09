@@ -1,0 +1,108 @@
+.container{
+    display: flex;
+    flex-direction: column;
+    margin: auto;
+    margin-top: 200px;
+    padding-bottom: 30px;
+    width: 600px;
+}
+
+.header{
+    display: flex;
+    flex-direction: column;
+    /* align-items: center; */
+    gap: 9px;
+    width: 100%;
+    margin-top: 30px;
+}
+
+.entrymessage{
+    font-family: 'Patrick Hand';
+    font-size: 48px;
+}
+
+.inputs{
+    margin-top: 55px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.name, .email, .password{
+    display:flex;
+    width: 480px;
+    height: 80px;
+    border-radius: 40px;
+}
+
+.name input, .email input, .password input{
+    height: 50px;
+    width: 400px;
+    background: transparent;
+    font-size: 19px;
+    border-radius: 15px;
+    padding-left: 10px;
+}
+
+.name input::placeholder, .email input::placeholder, .password input::placeholder{
+    color:black;
+    font-family: 'Patrick Hand';
+}
+
+.forgotPassword{
+    color: #004BCC;
+    font-size: 16px;
+    font-family: 'Patrick Hand';
+    cursor: pointer;
+}
+
+.SubmitButtons{
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.orText{
+    font-family: 'Patrick Hand';
+    font-size: 16px;
+    padding-left: 33%;
+}
+
+.signup{
+    width: 410px;
+    height: 50px;
+    border-radius: 15px;
+    background: #000000;
+    color: white;
+    font-size: 18px;
+    font-family: 'Patrick Hand';
+    cursor: pointer;
+}
+
+.signupGoogle{
+    width: 410px;
+    height: 50px;
+    border-radius: 15px;
+    font-size: 18px;
+    font-family: 'Patrick Hand';
+    cursor: pointer;
+}
+
+.backuplogin{
+    display: flex;
+    padding-left: 15%;
+    gap: 5px;
+}
+
+.questionText{
+    font-family: 'Patrick Hand';
+    font-size: 16px;
+}
+
+.loginInstead{
+    font-family: 'Patrick Hand';
+    font-size: 16px;
+    color: #004BCC;
+    cursor: pointer;
+}
