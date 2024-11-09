@@ -1,0 +1,220 @@
+.joinButton{
+    cursor:pointer;
+    font-family: 'Patrick Hand';
+    background-color: black;
+    color:white;
+    border-radius:7px;
+    width: 50px;
+    height:30px;
+}
+
+.courseCode{
+    font-family: 'Patrick Hand';
+    font-size: 50px;
+    margin-left: 75px;
+    margin-top: 50px;
+}
+
+.assignmentNumber{
+    font-family: 'Patrick Hand';
+    font-size: 25px;
+    margin-left: 75px;
+    margin-top: 10px;
+}
+
+.assignmentDescription{
+    font-family: 'Patrick Hand';
+    font-size: 25px;
+    margin-left: 75px;
+    margin-top: 20px;
+}
+
+.descriptionBox{
+    font-family: 'Patrick Hand';
+    border: 2px solid black;
+    width: 1000px;
+    height: 200px;
+    margin-left: 75px; 
+    margin-top: 10px;
+}
+
+.datesContainer{
+    display: flex;
+    margin-left: 75px;
+    margin-top: 20px;
+}
+
+.datePostedContainer{
+    display: flex;
+    flex-direction: column;
+}
+
+.datePostedTitle{
+    font-family: 'Patrick Hand';
+    font-size: 25px;
+}
+
+.datePosted{
+    font-family: 'Patrick Hand';
+    margin-top: 5px;
+}
+
+.dueDateContainer{
+    display: flex;
+    flex-direction: column;
+    margin-left: 100px;
+}
+
+.dueDateTitle{
+    font-family: 'Patrick Hand';
+    font-size: 25px;
+}
+
+.dueDate{
+    font-family: 'Patrick Hand';
+    margin-top: 5px;
+}
+
+.joinTeamTitle{
+    font-family: 'Patrick Hand';
+    margin-left:75px;
+    margin-top: 20px;
+    font-size:24px;
+}
+
+.teamsTable{
+    width: 1000px;
+    border-collapse: collapse;
+    margin-left: 75px;
+    margin-top: 10px;
+}
+
+.cellData{
+    font-family: 'Patrick Hand';
+    padding: 4px;
+}
+
+.createTeamTitle{
+    font-family: 'Patrick Hand';
+    font-size: 24px;
+    margin-left: 75px;
+    margin-top:20px;
+}
+
+.buttonDiv{
+    margin-left: 75px;
+    margin-top: 10px;
+    margin-bottom: 50px;
+}
+
+.createTeamButton{
+    cursor:pointer;
+    font-family: 'Patrick Hand';
+    background-color: black;
+    color: white;
+    border-radius: 7px;
+    height: 40px;
+    width: 110px;
+    cursor: pointer;
+}
+
+.numberButtonsContainer{
+    display: flex;
+    font-family: 'Patrick Hand';
+    font-size: 25px;
+    margin-left: 75px;
+    margin-top: 10px;
+}
+
+.enterEditorButton{
+    cursor:pointer;
+    font-family: 'Patrick Hand';
+    width: 200px;
+    height: 50px;
+    font-size: 20px;
+    background-color: black;
+    color:white;
+    border-radius: 10px;
+}
+
+.viewMetricsButton{
+    cursor:pointer;
+    font-family: 'Patrick Hand';
+    width: 200px;
+    height: 50px;
+    font-size: 20px;
+    background-color: black;
+    color:white;
+    border-radius: 10px;
+}
+
+.teamMembersTitle{
+    font-family: 'Patrick Hand';
+    margin-left:75px;
+    margin-top: 20px;
+    font-size:24px;
+}
+
+.leaveTeamButton{
+    cursor:pointer;
+    margin-left:685px;
+    font-family:'Patrick Hand';
+    width: 100px;
+    height: 30px;
+    border-radius: 7px;
+    color: white;
+    background-color:black;
+}
+
+.teamMembersTable{
+    width: 1000px;
+    border-collapse: collapse;
+    margin-left: 75px;
+    margin-top: 10px;
+}
+
+.columnTitle{
+    font-family:'Patrick Hand';
+    font-weight:Bold;
+    padding: 4px;
+}
+
+.removeButton{
+    cursor:pointer;
+    font-family:'Patrick Hand';
+    background-color: black;
+    color:white;
+    border-radius:7px;
+    width: 70px;
+    height:30px;
+}
+
+.addMemberTitle{
+    font-family:'Patrick Hand';
+    font-size: 24px;
+    margin-left: 75px;
+    margin-top:20px;
+}
+
+.addMemberDiv{
+    margin-left: 75px;
+    margin-top: 10px;
+    display:flex;
+    margin-bottom: 50px;
+}
+
+.enterEmail{
+    font-family: 'Patrick Hand';
+    font-size: 20px;
+}
+
+.submitButton{
+    cursor:pointer;
+    font-family:'Patrick Hand';
+    color:white;
+    background-color: black;
+    border-radius: 7px;
+    margin-left: 20px;
+    width: 50px;
+    height: 40px;
+}
