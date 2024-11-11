@@ -5,7 +5,7 @@ import { FaGoogle } from "react-icons/fa";
 import forgotPassword from './ForgotPassword';
 
 const Signup = (props) => {
-    const [action,setAction] = useState("Sign up");
+    const [action,setAction] = useState("Sign in");
     const [pwdForm,setpwdForm] = useState(0)
 
     useEffect(() => {
@@ -26,9 +26,14 @@ const Signup = (props) => {
             </div>
             <div className="inputs">
                 {action === "Sign up"?
-                    <div className="name">
-                        <input type='text' placeholder='Full Name'/>
-                    </div>
+                    <>
+                        <div className="name">
+                            <input type='text' placeholder='First Name'/>
+                        </div>
+                        <div className="name">
+                            <input type='text' placeholder='Last Name'/>
+                        </div>
+                    </>
                 :
                     <div></div>
                 }
@@ -42,6 +47,18 @@ const Signup = (props) => {
                         <input type='password' placeholder='Password '/>
                     }
                 </div>
+                {action === "Sign up"?
+                    <div className="role">
+                        <select>
+                            <option value="">Select Role</option>
+                            <option value="student">Student</option>
+                            <option value="teacher">Teacher</option>
+                        </select>
+                    </div>
+                    :
+                    <>
+                    </>
+                }
             </div>
             {action==="Sign up"? 
                 <div></div>
