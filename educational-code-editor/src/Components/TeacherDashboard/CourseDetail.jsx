@@ -39,10 +39,10 @@ const CourseDetail = () => {
 	const handleAddStudentToggle = () => setIsAddStudentModalOpen((prev) => !prev);
 	const goToAssignment = (assignmentName) => {
 		console.log(assignmentName)
-		navigate(`/courses/${courseName}/${assignmentName.replace(/\s+/g, '-')}`);
+		navigate(`/teacher/${courseName}/${assignmentName.replace(/\s+/g, '-')}`);
 	  };
 	const goToCreateAssignment = () => {
-		navigate(`/courses/${courseName}/create-assignment`);
+		navigate(`/teacher/${courseName}/create-assignment`);
 	};
 
 	return (

@@ -19,7 +19,7 @@ const CreateAssignment = () => {
   const handleCreateAssignment = () => {
     // To-Do - handle storing assignment info in database and making it appear in the assignment table
 
-    navigate(`/courses/${courseName}`); 
+    navigate(`/teacher/${courseName}`); 
   };
 
   return (

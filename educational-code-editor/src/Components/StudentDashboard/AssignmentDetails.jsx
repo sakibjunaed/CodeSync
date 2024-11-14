@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+
+import NavBar from 'Components/NavBar/NavBar';
+
 import './AssignmentDetails.css'
-import NavBar from './NavBar.js'
 
 const AssignmentDetails = () => {
     const location = useLocation();
