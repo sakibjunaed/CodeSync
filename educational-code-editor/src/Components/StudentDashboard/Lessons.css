@@ -1,5 +1,6 @@
-.container{
+.lessonsContainer{
     display:flex;
+    width: 100%;
 }
 
 .sidebar{

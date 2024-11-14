@@ -18,7 +18,7 @@ const Lessons = () => {
     return (
         <div>
             <NavBar />
-            <div className='container'>
+            <div className='lessonsContainer'>
                 <div className='sidebar'>
                     <div className='pageTitle'>
                         {courseCode}
