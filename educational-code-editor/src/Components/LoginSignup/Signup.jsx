@@ -1,4 +1,5 @@
 import React, {useState,useEffect} from 'react';
+import { useNaviage, useNavigate } from 'react-router-dom'
 import './Signup.css'
 import { BiSolidHide } from "react-icons/bi";
 import { FaGoogle } from "react-icons/fa";
@@ -7,14 +8,16 @@ import forgotPassword from './ForgotPassword';
 const Signup = (props) => {
     const [action,setAction] = useState("Sign in");
     const [pwdForm,setpwdForm] = useState(0)
+    const navigate = useNavigate();
 
     useEffect(() => {
         setAction(props.action);
     }, [props.action]);
     
     const handleForgotPasswordClick = () => {
-        setpwdForm(1);
-        props.onPwdFormChange(1); // Pass back the pwdForm state to App.js
+        // setpwdForm(1);
+        // props.onPwdFormChange(1); // Pass back the pwdForm state to App.js
+        navigate("/forgot-password")
     };
 
     return ( 

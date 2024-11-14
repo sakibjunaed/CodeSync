@@ -19,7 +19,7 @@ const EditAssignment = () => {
 
   const handleUpdateAssignment = () => {
     // To-Do: handle updating assignment info in the database
-    navigate(`/courses/${courseName}`); 
+    navigate(`/teacher/${courseName}`); 
   };
 
   return (

@@ -8,13 +8,13 @@ const MenuButtonComponent = ({ label, items }) => (
         background: 'transparent',
         cursor: 'pointer',
         fontSize: '20px'
-      }}>{label}</MenuButton>} transition>
-      {items.map((item, index) => (
+    }}>{label}</MenuButton>} transition>
+    {items.map((item, index) => (
         <MenuItem key={index} onClick={item.onClick}>
-          {item.label}
+        {item.label}
         </MenuItem>
-      ))}
+    ))}
     </Menu>
-  );
+);
 
 export default MenuButtonComponent;

@@ -14,10 +14,9 @@ const AssignmentDetail = () => {
         { groupNumber: 2, student1: 'test1@gmail.com', student2: 'test4@gmail.com', submission: 'Pending' },
         { groupNumber: 3, student1: 'test2@gmail.com', student2: 'test5@gmail.com', submission: 'Submitted' },
     ];
-    // Dummy handlers for edit and delete buttons
+
     const handleEditAssignment = () => {
-        console.log("Edit assignment clicked");
-        navigate(`/courses/${courseName}/${assignmentName.replace(/\s+/g, '-')}/edit-assignment`);
+        navigate(`/teacher/${courseName}/${assignmentName.replace(/\s+/g, '-')}/edit-assignment`);
     };
 
     const handleDeleteAssignment = () => {
@@ -26,7 +25,7 @@ const AssignmentDetail = () => {
 
 	const goToGroup = (groupNumber) => {
 		const group = `group${groupNumber}`;
-		navigate(`/courses/${courseName}/${assignmentName.replace(/\s+/g, '-')}/${group}`);
+		navigate(`/teacher/${courseName}/${assignmentName.replace(/\s+/g, '-')}/${group}`);
 	  };
 
 return (

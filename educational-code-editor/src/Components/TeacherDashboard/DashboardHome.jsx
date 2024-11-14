@@ -21,7 +21,7 @@ const DashboardHome = () => {
 	};
 
 	const handleCourseClick = (courseName) => {
-		navigate(`/courses/${courseName}`);
+		navigate(`/teacher/${courseName}`);
 	};
 
 	return (

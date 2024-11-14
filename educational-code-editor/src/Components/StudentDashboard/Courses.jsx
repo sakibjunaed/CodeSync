@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './Courses.css'
-import NavBar from './NavBar.js'
+import NavBar from 'Components/NavBar/NavBar';
 
 const Courses = () => {
 
@@ -29,7 +29,7 @@ const Courses = () => {
     };
 
     const handleDivClick = (courseCode) => {
-        navigate('/lessons', { state: { courseCode } }); 
+        navigate(`/student/${courseCode}/lessons`, { state: { courseCode } }); 
     };
 
     return (

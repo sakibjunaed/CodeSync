@@ -1,5 +1,5 @@
 import React from 'react';
-import MenuButtonComponent from './Menu_button';
+import MenuButtonComponent from './MenuButtonComponent';
 
 const MenuBar = () => {
   const fileMenuItems = [
