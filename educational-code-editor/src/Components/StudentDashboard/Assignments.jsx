@@ -24,7 +24,7 @@ const Assignments = () => {
             <div className='courseCode'>
                 {courseCode}
             </div>
-            <div className='container'>
+            <div className='assignmentsContainer'>
                 <div className='sidebar'>
                     <div onClick={() => handleLessonClick(courseCode)} className='lessonsOption2'>
                         Lessons
