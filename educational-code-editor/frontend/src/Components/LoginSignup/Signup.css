@@ -1,0 +1,126 @@
+.container{
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Vertically center the content */
+    align-items: center; /* Horizontally center the content */
+    margin: auto;
+    margin-top: 50px;
+    padding-bottom: 30px;
+    width: 600px;
+}
+
+.header{
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    width: 100%;
+    margin-top: 30px;
+    text-align: center;
+}
+
+.entrymessage{
+    font-family: 'Patrick Hand';
+    font-size: 48px;
+}
+
+.inputs{
+    margin-top: 55px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+}
+
+.name, .email, .password, .role{
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    height: 80px;
+    border-radius: 40px;
+}
+
+.name input, .email input, .password input{
+    height: 50px;
+    width: 400px;
+    background: transparent;
+    font-size: 19px;
+    border-radius: 15px;
+    padding-left: 10px;
+}
+
+.name input::placeholder, .email input::placeholder, .password input::placeholder{
+    color:black;
+    font-family: 'Patrick Hand';
+}
+
+
+.role select{
+    height: 50px;
+    width: 415px;
+    background: transparent;
+    font-size: 19px;
+    border-radius: 15px;
+    padding-left: 10px;
+    font-family: 'Patrick Hand';
+    color: black;
+    appearance: none; /* Removes the default dropdown arrow */
+    cursor: pointer;
+}
+
+.forgotPassword{
+    color: #004BCC;
+    font-size: 16px;
+    font-family: 'Patrick Hand';
+    cursor: pointer;
+    text-align: center;
+}
+
+.SubmitButtons{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+    align-items: center;
+}
+
+.orText{
+    font-family: 'Patrick Hand';
+    font-size: 16px;
+}
+
+.signup{
+    width: 410px;
+    height: 50px;
+    border-radius: 15px;
+    background: #000000;
+    color: white;
+    font-size: 18px;
+    font-family: 'Patrick Hand';
+    cursor: pointer;
+}
+
+.signupGoogle{
+    width: 410px;
+    height: 50px;
+    border-radius: 15px;
+    font-size: 18px;
+    font-family: 'Patrick Hand';
+    cursor: pointer;
+}
+
+.backuplogin{
+    display: flex;
+    gap: 5px;
+}
+
+.questionText{
+    font-family: 'Patrick Hand';
+    font-size: 16px;
+}
+
+.loginInstead{
+    font-family: 'Patrick Hand';
+    font-size: 16px;
+    color: #004BCC;
+    cursor: pointer;
+}
