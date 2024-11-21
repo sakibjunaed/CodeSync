@@ -1,4 +1,3 @@
-// this maybe difficult to do when we are hosting multiuser sections, maybe need to swap to some other module 
 import React, { useEffect, useRef, useState } from 'react';
 
 const VideoChat = () => {

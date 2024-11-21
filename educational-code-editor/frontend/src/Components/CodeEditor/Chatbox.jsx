@@ -4,12 +4,12 @@ import { TextField, Button, List, ListItem, ListItemText, Paper } from '@mui/mat
 const Chatbox = () => {
     const [message, setMessage] = useState('');
     const [messages, setMessages] = useState([]);
-    const username = 'test_User'
+    const username = 'test_User';
 
     const handleSendMessage = () => {
         if (message.trim()) {
-        setMessages([...messages, `${username}: ${message}`]);
-        setMessage('');
+            setMessages([...messages, `${username}: ${message}`]);
+            setMessage('');
         }
     };
 
@@ -17,9 +17,9 @@ const Chatbox = () => {
         <Paper style={{ padding: '10px', maxWidth: '300px', margin: 'auto', overflowY: 'auto' }}>
             <List style={{ maxHeight: '80%', overflowY: 'auto' }}>
                 {messages.map((msg, index) => (
-                <ListItem key={index}>
-                    <ListItemText primary={msg} />
-                </ListItem>
+                    <ListItem key={index}>
+                        <ListItemText primary={msg} />
+                    </ListItem>
                 ))}
             </List>
             <TextField
@@ -46,6 +46,6 @@ const styles = {
         display: 'flex',
         gap: '10px',
     },
-  };
+};
 
 export default Chatbox;
