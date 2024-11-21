@@ -1,0 +1,59 @@
+const express = require('express')
+const app = express()
+
+const { initializeApp, cert } = require("firebase-admin/app");
+const { getFirestore } = require("firebase-admin/firestore");
+const serviceAccount = require("./secretKeys.json");
+
+initializeApp({
+    credential: cert(serviceAccount),
+    databaseURL: "capstone-project-education.firebaseio.com"
+  });
+
+const db = getFirestore();  
+
+app.get("/allusers", async (req,res) => {
+    let users = db.collection('users');
+    let response = await users.get();
+    let responseArr = [];
+    response.forEach(doc =>{
+        newJson = doc.data();
+        newJson.email = doc.id
+        delete newJson.isTeacher
+        delete newJson.courses  
+        responseArr.push(newJson);
+    })
+    res.send(responseArr)
+})
+
+app.get("/allCourses", async (req,res) => {
+    let users = db.collection('courses');
+    let response = await users.get();
+    let responseArr = [];
+    response.forEach(doc =>{
+        responseArr.push(doc.id);
+    })
+    res.send(responseArr)
+})
+
+app.get("/userCourse/:id", async (req,res) => {
+    let users = db.collection('users').doc(req.params.id);
+    let response = await users.get();
+    res.send(response.data().courses)
+})
+
+app.get("/userType/:id", async (req,res) => {
+    let users = db.collection('users').doc(req.params.id);
+    let response = await users.get();
+    res.send(response.data().isTeacher ? "Teacher" : "Student")
+})
+
+app.get("/courseAssignments/:id", async (req,res) => {
+    let users = db.collection('courses').doc(req.params.id);
+    let response = await users.get();
+    res.send(response.data().assignments)
+})
+
+app.listen(5000, () => {
+    console.log("Server started on port 5000")
+})
