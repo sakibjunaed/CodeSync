@@ -1,4 +1,5 @@
-import React, { Component } from 'react';
+import React, { useState, useEffect } from 'react';
+import { io } from 'socket.io-client';
 import Editor from '@monaco-editor/react';
 import { io } from 'socket.io-client';
 import MenuBar from './MenuBar';
