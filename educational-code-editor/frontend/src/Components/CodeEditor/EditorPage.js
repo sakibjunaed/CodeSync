@@ -6,6 +6,10 @@ import '@szhsin/react-menu/dist/transitions/zoom.css';
 import MenuBar from './MenuBar';
 import Chatbox from './Chatbox';
 import VideoChat from './VideoChat'
+import { Terminal } from 'xterm';
+import TerminalComponent from './terminal.js';
+import FileExplorer from './fileExplorer.js';
+
 
 class EditorPage extends Component {
     handleEditorDidMount(editor, monaco) {
@@ -18,15 +22,19 @@ class EditorPage extends Component {
     render() {
         return (
         <div style={styles.container}>
+            <div className="file-explorer">
+                <FileExplorer />
+            </div>
             <div style={styles.editorContainer}>
                 <MenuBar /> 
                 <Editor
-                    height="90vh"
+                    height="50vh"
                     defaultLanguage="python"
                     defaultValue="// some comment"
                     onMount={this.handleEditorDidMount}
                     theme="vs-dark"
                 />
+                <TerminalComponent />
             </div>
             <Chatbox />
             <VideoChat />
