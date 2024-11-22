@@ -56,6 +56,11 @@ const Signup = (props) => {
             if (response.ok) {
                 const result = await response.json();
                 console.log("User created successfully:", result);
+                if (dataToSend.isTeacher) {
+                    navigate("/teacher/dashboard");
+                } else {
+                    navigate("/student/dashboard");
+                }
             } else {
                 console.error("Error creating user:", response.statusText);
             }
@@ -64,7 +69,37 @@ const Signup = (props) => {
         }
     };
 
+    const handleSignInClick = async () => {
+        const dataToSend = {
+            email: formData.email,
+            password: formData.password,
+        };
+        try {
+            const response = await fetch('/login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(dataToSend),
+            });
     
+            if (response.ok) {
+                const result = await response.json();
+                console.log("Login successful:", result);
+                if (result.user.isTeacher) {
+                    navigate("/teacher/dashboard");
+                } else {
+                    navigate("/student/dashboard");
+                }
+            } else {
+                const error = await response.json();
+                console.error("Login error:", error.error);
+            }
+        } catch (error) {
+            console.error("Network error during login:", error);
+            alert("Network error. Please try again.");
+        }
+    }
     return ( 
         <div className="container">
             <div className="header">
@@ -143,7 +178,7 @@ const Signup = (props) => {
                 {action === "Sign up"? 
                     <button className='signup' onClick={handleSignupClick}>Sign Up</button>
                     :
-                    <button className='signup'>Sign In</button>
+                    <button className='signup' onClick={handleSignInClick}>Sign In</button>
                 }
                 <div className='orText'> or </div>
                 {action === "Sign up"? 

@@ -27,6 +27,35 @@ app.post('/createUser', async (req,res) => {
     res.send(response)
 })
 
+app.post('/login', async (req, res) => {
+    try {
+        const { email, password } = req.body;
+
+        const userRef = db.collection("users").doc(email);
+        const userDoc = await userRef.get();
+        if (!userDoc.exists) {
+            return res.status(404).json({ error: "User not found" });
+        }
+        const user = userDoc.data();
+        const isPasswordValid = await password === user.password;
+        if (!isPasswordValid) {
+            return res.status(401).json({ error: "Invalid credentials" });
+        }
+        res.json({
+            message: "Login successful",
+            user: {
+                email: user.email,
+                firstName: user.firstName,
+                lastName: user.lastName,
+                isTeacher: user.isTeacher,
+            },
+        });
+    }catch (error) {
+        console.error("Error during login:", error);
+        res.status(500).json({ error: "Internal server error" });
+    }
+})
+
 app.get("/allusers", async (req,res) => {
     let users = db.collection('users');
     let response = await users.get();
