@@ -10,7 +10,22 @@ initializeApp({
     databaseURL: "capstone-project-education.firebaseio.com"
   });
 
+app.use(express.json());
+app.use(express.urlencoded({extended:true}))
+
 const db = getFirestore();  
+app.post('/createUser', async (req,res) => {
+    const id = req.body.email;
+    const userJson = {
+        firstName : req.body.firstName,
+        lastName : req.body.lastName,
+        password : req.body.password,
+        isTeacher : req.body.isTeacher,
+        courses : req.body.courses
+    }
+    const response = db.collection("users").doc(id).set(userJson);
+    res.send(response)
+})
 
 app.get("/allusers", async (req,res) => {
     let users = db.collection('users');
