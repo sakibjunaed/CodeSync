@@ -1,0 +1,10 @@
+@import 'xterm/css/xterm.css'; /* Import xterm default styles */
+
+.terminal-container {
+  height: 300px;
+  width: 100%;
+}
+
+.xterm .xterm-viewport {
+    overflow-y: hidden
+}
