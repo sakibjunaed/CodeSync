@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import MenuButtonComponent from './MenuButtonComponent';
+import { Dialog, DialogActions, DialogContent, DialogTitle, Button, TextField } from '@mui/material'; // Import Dialog and related components
 
 const MenuBar = ({ onJoinSession }) => {
     const [sessionId, setSessionId] = useState('');
+    const [openModal, setOpenModal] = useState(false);  // State to control the modal visibility
 
     const fileMenuItems = [
         { label: 'New File', onClick: () => console.log('New File') },
@@ -33,16 +35,19 @@ const MenuBar = ({ onJoinSession }) => {
 
     const sessionMenuItems = [
         { label: 'Session Info', onClick: () => console.log('Session Info') },
-        { label: 'Join New Session', onClick: () => console.log('Join New Session') },
+        { 
+            label: 'Join New Session', 
+            onClick: () => setOpenModal(true) // Opens the modal
+        },
         { label: 'Leave Session', onClick: () => console.log('Leave Session') },
         { label: 'Enter Video Chat', onClick: () => console.log('Enter Video Chat') },
-        { label: 'Session Configuration', onClick: () => console.log('Session Configuration') },
-        { label: 'Create New Session', onClick: () => console.log('Create New Session') }
+        { label: 'Session Configuration', onClick: () => console.log('Session Configuration') }
     ];
 
     const handleJoin = () => {
         if (sessionId.trim()) {
             onJoinSession(sessionId);
+            setOpenModal(false);  // Close the modal after joining the session
         }
     };
 
@@ -54,16 +59,27 @@ const MenuBar = ({ onJoinSession }) => {
             <MenuButtonComponent label="Terminal" items={terminalMenuItems} />
             <MenuButtonComponent label="Setting" items={settingMenuItems} />
             <MenuButtonComponent label="Session" items={sessionMenuItems} />
-            <input
-                type="text"
-                placeholder="Enter Session ID"
-                value={sessionId}
-                onChange={(e) => setSessionId(e.target.value)}
-                style={{ marginRight: '10px', padding: '5px' }}
-            />
-            <button onClick={handleJoin} style={{ padding: '5px 10px' }}>
-                Join Session
-            </button>
+
+            {/* Modal for joining the session */}
+            <Dialog open={openModal} onClose={() => setOpenModal(false)}>
+                <DialogTitle>Join Session</DialogTitle>
+                <DialogContent>
+                    <TextField
+                        label="Session ID"
+                        fullWidth
+                        value={sessionId}
+                        onChange={(e) => setSessionId(e.target.value)}
+                    />
+                </DialogContent>
+                <DialogActions>
+                    <Button onClick={() => setOpenModal(false)} color="primary">
+                        Cancel
+                    </Button>
+                    <Button onClick={handleJoin} color="primary">
+                        Join Session
+                    </Button>
+                </DialogActions>
+            </Dialog>
         </div>
     );
 };

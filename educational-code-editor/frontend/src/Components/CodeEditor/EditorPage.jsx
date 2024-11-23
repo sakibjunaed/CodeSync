@@ -1,6 +1,8 @@
 import React, { Component } from 'react';
 import { io } from 'socket.io-client';
 import Editor from '@monaco-editor/react';
+import '@szhsin/react-menu/dist/index.css';
+import '@szhsin/react-menu/dist/transitions/zoom.css';
 import MenuBar from './MenuBar';
 import Chatbox from './Chatbox';
 import VideoChat from './VideoChat';
