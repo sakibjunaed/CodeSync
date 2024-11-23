@@ -1,0 +1,22 @@
+.chatbox-container {
+    padding: 10px;
+    max-width: 300px;
+    margin-top: auto;
+    overflow-y: auto;
+}
+
+/* List to show messages */
+.message-list {
+    max-height: 80%;
+    overflow-y: auto;
+}
+
+/* Style for the input field */
+.message-input {
+    margin-top: 10px;
+}
+
+/* Style for the send button */
+.send-button {
+    margin-top: 10px;
+}

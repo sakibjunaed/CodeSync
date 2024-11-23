@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { TextField, Button, List, ListItem, ListItemText, Paper } from '@mui/material';
+import './Chatbox.css'; // Import the CSS file
 
 const Chatbox = () => {
     const [message, setMessage] = useState('');
@@ -14,8 +15,8 @@ const Chatbox = () => {
     };
 
     return (
-        <Paper style={{ padding: '10px', maxWidth: '300px', margin: 'auto', overflowY: 'auto' }}>
-            <List style={{ maxHeight: '80%', overflowY: 'auto' }}>
+        <Paper className="chatbox-container">
+            <List className="message-list">
                 {messages.map((msg, index) => (
                     <ListItem key={index}>
                         <ListItemText primary={msg} />
@@ -28,24 +29,13 @@ const Chatbox = () => {
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Type a message"
                 variant="outlined"
-                style={{ marginTop: '10px' }}
+                className="message-input"
             />
-            <Button variant="contained" color="primary" onClick={handleSendMessage} style={{ marginTop: '10px' }}>
+            <Button variant="contained" color="primary" onClick={handleSendMessage} className="send-button">
                 Send
             </Button>
         </Paper>
     );
-};
-
-const styles = {
-    inputContainer: {
-        position: 'absolute',
-        bottom: '10px',
-        left: '10px',
-        right: '10px',
-        display: 'flex',
-        gap: '10px',
-    },
 };
 
 export default Chatbox;

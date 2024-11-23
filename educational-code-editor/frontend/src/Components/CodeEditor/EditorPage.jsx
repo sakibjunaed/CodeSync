@@ -63,7 +63,7 @@ class EditorPage extends Component {
         <div className="editor-container">
           <MenuBar onJoinSession={this.handleJoinSession} />
           <Editor
-            height="50vh"
+            height="100%"
             defaultLanguage="python"
             value={editorContent}
             onMount={this.handleEditorDidMount}

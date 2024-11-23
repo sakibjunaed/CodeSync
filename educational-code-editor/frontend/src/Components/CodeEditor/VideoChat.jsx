@@ -1,4 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
+import './VideoChat.css'; // Import the CSS file
 
 const VideoChat = () => {
     const localVideoRef = useRef(null);
@@ -19,29 +20,10 @@ const VideoChat = () => {
     }, []);
 
     return (
-        <div style={styles.container}>
-            <video ref={localVideoRef} autoPlay playsInline style={styles.video} />
+        <div className="video-chat-container">
+            <video ref={localVideoRef} autoPlay playsInline className="video-chat-video" />
         </div>
     );
-};
-
-const styles = {
-    container: {
-        position: 'fixed',
-        bottom: '10px',
-        right: '10px',
-        width: '300px', 
-        height: '200px', 
-        backgroundColor: '#000',
-        borderRadius: '8px',
-        overflow: 'hidden',
-        zIndex: 1000, 
-    },
-    video: {
-        width: '100%',
-        height: '100%',
-        objectFit: 'cover',
-    },
 };
 
 export default VideoChat;

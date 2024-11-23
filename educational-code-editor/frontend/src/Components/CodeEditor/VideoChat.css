@@ -1,0 +1,19 @@
+/* Container for the video chat window */
+.video-chat-container {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    width: 300px; 
+    height: 200px; 
+    background-color: #000;
+    border-radius: 8px;
+    overflow: hidden;
+    z-index: 1000; 
+}
+
+/* Style for the video element */
+.video-chat-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
