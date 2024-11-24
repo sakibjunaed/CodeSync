@@ -15,7 +15,51 @@ initializeApp({
     databaseURL: "capstone-project-education.firebaseio.com"
   });
 
-const db = getFirestore(); 
+app.use(express.json());
+app.use(express.urlencoded({extended:true}))
+
+const db = getFirestore();  
+app.post('/createUser', async (req,res) => {
+    const id = req.body.email;
+    const userJson = {
+        firstName : req.body.firstName,
+        lastName : req.body.lastName,
+        password : req.body.password,
+        isTeacher : req.body.isTeacher,
+        courses : req.body.courses
+    }
+    const response = db.collection("users").doc(id).set(userJson);
+    res.send(response)
+})
+
+app.post('/login', async (req, res) => {
+    try {
+        const { email, password } = req.body;
+
+        const userRef = db.collection("users").doc(email);
+        const userDoc = await userRef.get();
+        if (!userDoc.exists) {
+            return res.status(404).json({ error: "User not found" });
+        }
+        const user = userDoc.data();
+        const isPasswordValid = await password === user.password;
+        if (!isPasswordValid) {
+            return res.status(401).json({ error: "Invalid credentials" });
+        }
+        res.json({
+            message: "Login successful",
+            user: {
+                email: user.email,
+                firstName: user.firstName,
+                lastName: user.lastName,
+                isTeacher: user.isTeacher,
+            },
+        });
+    }catch (error) {
+        console.error("Error during login:", error);
+        res.status(500).json({ error: "Internal server error" });
+    }
+})
 
 app.get("/allusers", async (req,res) => {
     let users = db.collection('users');
@@ -59,13 +103,13 @@ app.get("/courseAssignments/:id", async (req,res) => {
     res.send(response.data().assignments)
 })
 
-app.listen(5000, () => {
-    console.log("Server started on port 5000")
-})
+// app.listen(5000, () => {
+//     console.log("Server started on port 5000")
+// })
 
 // Use CORS middleware
 app.use(cors({
-    origin: 'http://localhost:3001', // Replace with your frontend's URL
+    origin: 'http://localhost:3000', // Replace with your frontend's URL
     methods: ['GET', 'POST']
 }));
 
@@ -93,6 +137,6 @@ io.on('connection', (socket) => {
     });
 });
 
-server.listen(3000, () => {
-    console.log('Server running on http://localhost:3000');
+server.listen(5000, () => {
+    console.log('Server running on http://localhost:5000');
 });
