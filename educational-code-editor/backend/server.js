@@ -61,7 +61,6 @@ app.post('/login', async (req, res) => {
     }
 })
 
-
 app.get("/allusers", async (req,res) => {
     let users = db.collection('users');
     let response = await users.get();
@@ -104,13 +103,13 @@ app.get("/courseAssignments/:id", async (req,res) => {
     res.send(response.data().assignments)
 })
 
-app.listen(5000, () => {
-    console.log("Server started on port 5000")
-})
+// app.listen(5000, () => {
+//     console.log("Server started on port 5000")
+// })
 
 // Use CORS middleware
 app.use(cors({
-    origin: 'http://localhost:3001', // Replace with your frontend's URL
+    origin: 'http://localhost:3000', // Replace with your frontend's URL
     methods: ['GET', 'POST']
 }));
 
@@ -138,6 +137,6 @@ io.on('connection', (socket) => {
     });
 });
 
-server.listen(3000, () => {
-    console.log('Server running on http://localhost:3000');
+server.listen(5000, () => {
+    console.log('Server running on http://localhost:5000');
 });
