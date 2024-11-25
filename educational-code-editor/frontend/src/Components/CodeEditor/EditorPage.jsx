@@ -1,56 +1,67 @@
 import React, { Component } from 'react';
-import { io } from 'socket.io-client';
+import { doc, getDoc, onSnapshot, setDoc, updateDoc } from "firebase/firestore";
+import { db } from "../../Firebase/firebase"; // Import Firestore instance
 import Editor from '@monaco-editor/react';
-import '@szhsin/react-menu/dist/index.css';
-import '@szhsin/react-menu/dist/transitions/zoom.css';
 import MenuBar from './MenuBar';
 import Chatbox from './Chatbox';
 import VideoChat from './VideoChat';
 import TerminalComponent from './TerminalComponent';
 import FileExplorer from './FileExplorer';
-import './EditorPage.css'; // Import the CSS file
-
-const socket = io('http://localhost:3000'); // Backend URL
+import './EditorPage.css';
+import '@szhsin/react-menu/dist/index.css';
+import '@szhsin/react-menu/dist/transitions/zoom.css';
 
 class EditorPage extends Component {
   constructor(props) {
     super(props);
     this.state = {
-      sessionId: '', // Holds the session ID for collaboration
+      sessionId: '', // Session ID for collaboration
       editorContent: '// Start coding here!', // Initial editor content
     };
+    this.unsubscribe = null; // Firestore listener cleanup
   }
 
-  componentDidMount() {
-    // Listen for editor updates from the server
-    socket.on('editorUpdate', (content) => {
-      this.setState({ editorContent: content });
+  handleJoinSession = async (sessionId) => {
+    this.setState({ sessionId });
+
+    const sessionRef = doc(db, "sessions", sessionId);
+
+    // Check if session exists
+    const sessionSnap = await getDoc(sessionRef);
+    if (!sessionSnap.exists()) {
+      // Create session if it doesn't exist
+      await setDoc(sessionRef, {
+        code: '// Start coding here!',
+      });
+    } else {
+      // Load existing content
+      const sessionData = sessionSnap.data();
+      this.setState({ editorContent: sessionData.code });
+    }
+
+    // Listen for changes in session data
+    this.unsubscribe = onSnapshot(sessionRef, (snapshot) => {
+      if (snapshot.exists()) {
+        const data = snapshot.data();
+        this.setState({ editorContent: data.code });
+      }
     });
-  }
+  };
 
   componentWillUnmount() {
-    // Cleanup socket listeners when the component unmounts
-    socket.off('editorUpdate');
+    // Clean up Firestore listener
+    if (this.unsubscribe) {
+      this.unsubscribe();
+    }
   }
 
-  handleJoinSession = (sessionId) => {
-    this.setState({ sessionId });
-    socket.emit('joinSession', sessionId); // Notify server of the session
-  };
-
-  handleEditorDidMount = (editor) => {
-    this.editor = editor;
-  };
-
-  handleEditorChange = (value) => {
+  handleEditorChange = async (value) => {
+    const { sessionId } = this.state;
     this.setState({ editorContent: value });
 
-    // Emit changes to the server if a session is joined
-    if (this.state.sessionId) {
-      socket.emit('editorChange', {
-        sessionId: this.state.sessionId,
-        content: value,
-      });
+    if (sessionId) {
+      const sessionRef = doc(db, "sessions", sessionId);
+      await updateDoc(sessionRef, { code: value });
     }
   };
 
@@ -68,7 +79,6 @@ class EditorPage extends Component {
             height="100%"
             defaultLanguage="python"
             value={editorContent}
-            onMount={this.handleEditorDidMount}
             onChange={this.handleEditorChange}
             theme="vs-dark"
           />
