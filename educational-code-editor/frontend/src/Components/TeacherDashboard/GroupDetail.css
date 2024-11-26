@@ -2,7 +2,7 @@
 
 .group-detail {
     padding: 20px 50px;
-    font-family: Arial, sans-serif;
+    font-family: 'Patrick Hand';
     margin: 0
 }
 
@@ -29,12 +29,12 @@
 .group-detail-content h2 {
     font-size: 1.6rem;
     font-weight: normal;
-    color: #555;
+    color: black;
     margin: 10px 0;
 }
 
 .group-detail-content p {
     font-size: 1.2rem;
-    color: #555;
+    color: black;
     margin-top: 20px;
 }

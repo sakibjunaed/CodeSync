@@ -1,6 +1,6 @@
 .create-assignment {
     padding: 20px 50px 20px 50px;
-    font-family: Arial, sans-serif;
+    font-family: 'Patrick Hand';
     margin: 0 auto;
 }
 
@@ -71,6 +71,7 @@ textarea {
 }
 
 .create-btn {
+    font-family: 'Patrick Hand';
     background-color: black;
     color: white;
     padding: 10px 20px;

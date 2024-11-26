@@ -10,15 +10,18 @@
 }
 
 .courses-header h1 {
+	font-family: 'Patrick Hand';
 	font-size: 24px;
 	font-weight: bold;
 }
 
 .create-course-btn {
+	font-family: 'Patrick Hand';
+	color: white;
 	padding: 8px 12px;
 	font-size: 14px;
 	cursor: pointer;
-	background-color: #f1f1f1;
+	background-color: black;
 	border: 1px solid #ccc;
 	border-radius: 5px;
 	transition: background-color 0.2s ease;
@@ -35,23 +38,18 @@
 }
 
 .course-card {
+	font-family: 'Patrick Hand';
 	width: 200px;
 	height: 120px;
 	display: flex;
 	justify-content: center;
 	align-items: center;
 	font-size: 18px;
-	font-weight: 500;
+	font-weight: 1000;
 	background-color: #fff;
-	border: 1px solid #ccc;
+	border: 2px solid black;
 	border-radius: 8px;
-	box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
 	cursor: pointer;
-	transition: box-shadow 0.2s ease;
-}
-
-.course-card:hover {
-	box-shadow: 0px 6px 8px rgba(0, 0, 0, 0.15);
 }
 
 .modal-overlay {
@@ -68,6 +66,7 @@
 }
 
 .modal-content {
+	font-family: 'Patrick Hand';
 	background-color: white;
 	padding: 20px;
 	border-radius: 8px;
@@ -85,6 +84,7 @@
 }
 
 .create-btn, .close-btn {
+	font-family: 'Patrick Hand';
 	padding: 8px 12px;
 	font-size: 14px;
 	cursor: pointer;
