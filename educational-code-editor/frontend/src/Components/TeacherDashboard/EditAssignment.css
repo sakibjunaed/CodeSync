@@ -2,7 +2,7 @@
 
 .edit-assignment {
     padding: 20px 50px;
-    font-family: Arial, sans-serif;
+    font-family: 'Patrick Hand';
     margin: 0 auto;
 }
 
@@ -17,13 +17,13 @@
 .assignment-info h1 {
     font-size: 28px;
     margin: 0;
-    color: #4a4a4a; /* Slightly darker shade for title */
+    color: black; 
 }
 
 .assignment-info h2 {
     font-size: 20px;
     margin: 0;
-    color: #777; /* Subtle color difference for subtitle */
+    color: black; 
 }
 
 .assignment-form {
@@ -38,13 +38,14 @@
 
 .form-group label {
     font-weight: bold;
-    color: #555; /* Label color slightly muted */
+    color: black;
     margin-bottom: 5px;
 }
 
 .form-group input,
 .date-inputs input,
 .form-group textarea {
+    font-family: 'Patrick Hand';
     padding: 8px;
     font-size: 1rem;
     border: 1px solid #bbb;
@@ -82,7 +83,8 @@ textarea {
 }
 
 .update-btn {
-    background-color: #007bff; /* Blue color for update button */
+    font-family: 'Patrick Hand';
+    background-color: black; /* Blue color for update button */
     color: white;
     padding: 10px 20px;
     font-size: 1rem;
@@ -96,4 +98,3 @@ textarea {
 .update-btn:hover {
     background-color: #0056b3; /* Darker blue on hover */
 }
-
