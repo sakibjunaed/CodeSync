@@ -1,7 +1,6 @@
 {
   "name": "educational-code-editor",
   "version": "0.1.0",
-  "proxy": "http://localhost:5000",
   "private": true,
   "dependencies": {
     "@emotion/react": "^11.13.5",
@@ -13,7 +12,9 @@
     "@testing-library/jest-dom": "^5.17.0",
     "@testing-library/react": "^13.4.0",
     "@testing-library/user-event": "^13.5.0",
+    "bcryptjs": "^2.4.3",
     "firebase": "^11.0.1",
+    "firebase-admin": "^13.0.1",
     "monaco-editor-webpack-plugin": "^7.1.0",
     "mui": "^0.0.1",
     "react": "^18.3.1",
