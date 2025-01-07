@@ -16,7 +16,14 @@ const TerminalComponent = () => {
 
     terminal.onData(data => {
         if (data === '\r') { // Enter key pressed
-          terminal.write(`\r\n<Forward this to Backend>: ${inputBuffer}\r\n`);
+          fetch('http://54.89.210.193:5031/execute-command', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ command: inputBuffer }),
+          })
+            .then(response => response.text())
+            .then(output => terminal.write(`\r\n${output}\r\n`))
+            .catch(err => terminal.write(`\r\nError: ${err.message}\r\n`));
           inputBuffer = ''; // Clear buffer after output
         } else if (data === '\u007F') { // Handle Backspace
           if (inputBuffer.length > 0) {

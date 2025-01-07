@@ -9,13 +9,36 @@ import VideoChat from './VideoChat'
 import { Terminal } from 'xterm';
 import TerminalComponent from './terminal.js';
 import FileExplorer from './fileExplorer.js';
+import { saveFile, loadFile } from "./../Util/FileOperation.js";
 
+const sendTextToServer = async (text, filename) => {
+    try {
+      const response = await fetch('http://54.89.210.193:5031/write-file', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ text, filename }),
+      });
+  
+      if (response.ok) {
+        alert('File written successfully!');
+      } else {
+        alert('Failed to write file');
+      }
+    } catch (error) {
+      console.error('Error:', error);
+      alert('Error connecting to server');
+    }
+  };
 
 class EditorPage extends Component {
+
     handleEditorDidMount(editor, monaco) {
         // Syncing for every character change, this is very excessive
         editor.onDidChangeModelContent(() => {
-            console.log("Content changed:", editor.getValue());
+            console.log("Changed:", editor.getValue());
+            sendTextToServer(editor.getValue(), "NewUser.txt");
         });
     }
 
