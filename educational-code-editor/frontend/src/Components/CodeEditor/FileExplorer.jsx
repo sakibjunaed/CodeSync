@@ -13,6 +13,7 @@ import InsertDriveFileIcon from '@mui/icons-material/InsertDriveFile';
 import ExpandLessIcon from '@mui/icons-material/ExpandLess';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import CloseIcon from '@mui/icons-material/Close';
+import './FileExplorer.css'; // Import CSS
 
 const FileExplorer = () => {
   const [openFolders, setOpenFolders] = useState({});
@@ -47,15 +48,19 @@ const FileExplorer = () => {
       <React.Fragment key={file.id}>
         {file.type === 'folder' ? (
           <>
-            <ListItem>
+            <ListItem className="folder-item">
               <ListItemIcon>
                 <FolderIcon />
               </ListItemIcon>
               <ListItemText
                 primary={file.name}
                 onClick={() => toggleFolder(file.id)}
+                className="folder-name"
               />
-              <IconButton onClick={() => console.log(`Close ${file.name}`)}>
+              <IconButton
+                className="close-btn"
+                onClick={() => console.log(`Close ${file.name}`)}
+              >
                 <CloseIcon fontSize="small" />
               </IconButton>
               {openFolders[file.id] ? <ExpandLessIcon /> : <ExpandMoreIcon />}
@@ -67,15 +72,19 @@ const FileExplorer = () => {
             </Collapse>
           </>
         ) : (
-          <ListItem>
+          <ListItem className="file-item">
             <ListItemIcon>
               <InsertDriveFileIcon />
             </ListItemIcon>
             <ListItemText
               primary={file.name}
               onClick={() => handleFileClick(file.name)}
+              className="file-name"
             />
-            <IconButton onClick={() => console.log(`Close ${file.name}`)}>
+            <IconButton
+              className="close-btn"
+              onClick={() => console.log(`Close ${file.name}`)}
+            >
               <CloseIcon fontSize="small" />
             </IconButton>
           </ListItem>
@@ -84,15 +93,7 @@ const FileExplorer = () => {
     ));
 
   return (
-    <Box
-      sx={{
-        width: 250,
-        bgcolor: 'background.paper',
-        height: '100vh',
-        overflowY: 'auto',
-        borderRight: '1px solid #ddd',
-      }}
-    >
+    <Box className="file-explorer">
       <List>{renderFiles(files)}</List>
     </Box>
   );

@@ -1,0 +1,15 @@
+/* Ensures the container spans the full page height and uses flexbox */
+.editor {
+  display: flex;
+  flex-direction: row;
+  height: 100vh;
+  width: 100vw; /* Make sure it spans the full width */
+}
+
+/* Editor container takes up the remaining space flexibly */
+.editor-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* Prevent scrollbars from affecting layout */
+}
