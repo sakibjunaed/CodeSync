@@ -31,6 +31,15 @@ const Signup = (props) => {
   const handleSignupClick = async () => {
     const { email, password, firstName, lastName, role } = formData;
 
+    if (password.length < 8) {
+      alert("Password must be at least 8 characters long.");
+      return;
+    }
+
+    if (!email.includes("@") || !email.includes(".com")) {
+      alert("Invalid email.");
+      return;
+    }
     const isTeacher = role === "teacher";
     try {
       // Check if the user already exists in Firestore
