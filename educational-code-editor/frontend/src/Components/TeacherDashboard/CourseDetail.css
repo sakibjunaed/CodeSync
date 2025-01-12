@@ -12,11 +12,8 @@ h1 {
 .dropdown-section {
 	font-family: 'Patrick Hand';
 	display: flex;
-	gap: 20px;               /* Space between dropdown sections */
-	padding: 10px;
-	border: 1px solid #ccc;
-	border-radius: 8px;
-	background-color: #f5f5f5;
+	gap: 20px; /* Space between dropdowns */
+	align-items: flex-start; /* Ensures each dropdown aligns at the top */
   }
 
 .session-dropdown {
@@ -24,6 +21,8 @@ h1 {
 	border: 1px solid #ccc;
 	border-radius: 5px;
 	overflow: hidden;
+	background-color: white;
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .project-dropdown {
@@ -31,6 +30,8 @@ h1 {
 	border: 1px solid #ccc;
 	border-radius: 5px;
 	overflow: hidden;
+	background-color: white;
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .dropdown-header {
@@ -38,24 +39,28 @@ h1 {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	width: 100%;             /* Make the button take up full width */
-	padding: 10px 12px;      /* Adjust padding as needed */
+	width: 100%;
+	padding: 12px 15px;
 	border: 1px solid #ccc;
 	border-radius: 5px;
-	background-color: #fff;
+	background-color: #fefefe;
 	font-size: 16px;
 	cursor: pointer;
-	box-sizing: border-box;  /* Ensures padding doesn’t exceed width */
+	box-sizing: border-box;
+	transition: background-color 0.2s ease;
   }
 
 .dropdown-content {
-  font-family: 'Patrick Hand';
-  margin-top: 4px;
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
-  background-color: #f9f9f9;
+	margin-top: 4px;
+	padding: 15px;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
 }
+
+.dropdown-header:hover {
+	background-color: #f0f0f0;
+  }
 
 .table-header {
 	font-family: 'Patrick Hand';
@@ -125,11 +130,20 @@ h1 {
 	margin: 5px;
 }
 
-.course-input {
-	width: 95%;
+.course-input-create {
+	width: 97%;
 	padding: 8px;
 	margin-top: 10px;
-	margin-bottom: 20px;
+	margin-bottom: 10px;
+	border: 1px solid #ccc;
+	border-radius: 5px;
+}
+
+.course-input-join {
+	width: 100%;
+	padding: 8px;
+	margin-top: 10px;
+	margin-bottom: 10px;
 	border: 1px solid #ccc;
 	border-radius: 5px;
 }
