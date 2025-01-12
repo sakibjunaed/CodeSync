@@ -19,6 +19,7 @@ const Signup = (props) => {
   useEffect(() => {
     setAction(props.action);
   }, [props.action]);
+  const [errors, setErrors] = useState("");
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -31,15 +32,21 @@ const Signup = (props) => {
   const handleSignupClick = async () => {
     const { email, password, firstName, lastName, role } = formData;
 
-    if (password.length < 8) {
-      alert("Password must be at least 8 characters long.");
+    if (email.length === 0 || password.length === 0 || firstName.length === 0 || lastName.length === 0 || role.length === 0){
+      setErrors("One of the above fields is incomplete");
       return;
     }
 
-    if (!email.includes("@") || !email.includes(".com")) {
-      alert("Invalid email.");
+    if (password.length < 8) {
+      setErrors("Password must be at least 8 characters long");
       return;
     }
+
+    if (!email.includes("@") || (!email.includes(".com") && !email.includes(".ca"))) {
+      setErrors("Invalid email");
+      return;
+    }
+
     const isTeacher = role === "teacher";
     try {
       // Check if the user already exists in Firestore
@@ -47,8 +54,7 @@ const Signup = (props) => {
       const userDoc = await getDoc(userRef);
 
       if (userDoc.exists()) {
-        console.log("User already exists!");
-        alert("User already exists!");
+        setErrors("A user with that email already exists");
         return;
       }
 
@@ -78,6 +84,18 @@ const Signup = (props) => {
 
   const handleSignInClick = async () => {
     const { email, password } = formData;
+    if (email.length === 0 && password.length === 0) {
+      setErrors("Both fields are empty");
+      return;
+    }
+    if (email.length === 0 && password.length != 0) {
+      setErrors("The email field is empty");
+      return;
+    }
+    if (email.length != 0 && password.length === 0) {
+      setErrors("The password field is empty");
+      return;
+    }
 
     try {
       // Retrieve user data from Firestore
@@ -85,8 +103,7 @@ const Signup = (props) => {
       const userDoc = await getDoc(userRef);
 
       if (!userDoc.exists()) {
-        console.log("User not found.");
-        alert("User not found.");
+        setErrors("User doesn't exist");
         return;
       }
 
@@ -97,8 +114,7 @@ const Signup = (props) => {
       const isPasswordValid = bcrypt.compareSync(password, storedPassword);
 
       if (!isPasswordValid) {
-        console.log("Invalid credentials.");
-        alert("Invalid credentials.");
+        setErrors("Invalid password");
         return;
       }
 
@@ -182,9 +198,15 @@ const Signup = (props) => {
       </div>
       <div className="SubmitButtons">
         {action === "Sign up" ? (
-          <button className="signup" onClick={handleSignupClick}>Sign Up</button>
+          <>
+            <div className="errorText">{errors}</div>
+            <button className="signup" onClick={handleSignupClick}>Sign Up</button>
+          </>
         ) : (
-          <button className="signup" onClick={handleSignInClick}>Sign In</button>
+          <>
+            <div className="errorText">{errors}</div>
+            <button className="signup" onClick={handleSignInClick}>Sign In</button>
+          </>
         )}
         <div className="orText"> or </div>
         {action === "Sign up" ? (
