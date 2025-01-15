@@ -16,7 +16,7 @@ const TerminalComponent = () => {
 
     terminal.onData(data => {
         if (data === '\r') { // Enter key pressed
-          fetch('http://54.89.210.193:5031/execute-command', {
+          fetch('http://35.225.79.127:5031/execute-command', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ command: inputBuffer }),

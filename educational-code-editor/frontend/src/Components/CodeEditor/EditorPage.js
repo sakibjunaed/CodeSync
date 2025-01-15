@@ -8,12 +8,12 @@ import Chatbox from './Chatbox';
 import VideoChat from './VideoChat'
 import { Terminal } from 'xterm';
 import TerminalComponent from './terminal.js';
-import FileExplorer from './fileExplorer.js';
+import FileExplorer from './FileExplorer.jsx';
 import { saveFile, loadFile } from "./../Util/FileOperation.js";
 
 const sendTextToServer = async (text, filename) => {
     try {
-      const response = await fetch('http://54.89.210.193:5031/write-file', {
+      const response = await fetch('http://35.225.79.127:5031/write-file', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
