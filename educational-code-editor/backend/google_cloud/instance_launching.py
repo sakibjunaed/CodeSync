@@ -30,8 +30,8 @@ DESTINATION_PATH = "/home/" + SSH_USERNAME + "/awsServerEditor.js" #check this o
 STARTUP_SCRIPT = """#!/bin/bash
 echo "Hello from startup script!" >> /tmp/hello_startup.txt
 sudo apt-get update
-sudo apt-get install python3 python3-venv
-sudo apt-get install -y nodejs
+sudo apt-get install -y python3 python3-venv
+sudo apt-get install -y nodejs npm
 npm install express cors
 node awsServerEditor.js
 """
@@ -208,7 +208,7 @@ if __name__ == "__main__":
         ip_address,
         SSH_USERNAME,
         SSH_PRIVATE_KEY_PATH,
-        command=f"python3 {DESTINATION_PATH}"
+        command=f"node {DESTINATION_PATH}"
     )
 
     print("All steps completed.")
