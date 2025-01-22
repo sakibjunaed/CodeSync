@@ -25,7 +25,8 @@ SOURCE_FILE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "aws
 SERVICE_ACCOUNT_FILE = "C:/Users/AdamZ/Desktop/google_cloud_private_key/focused-elysium-442621-b2-dd0e3200d164.json"
 SSH_USERNAME = "AdamZ"
 SSH_PRIVATE_KEY_PATH = "C:/Users/AdamZ/.ssh/google_compute_engine"
-DESTINATION_PATH = "/home/" + SSH_USERNAME + "/awsServerEditor.js" #check this one later, maybe still on g2_nding on default
+WEBSITE_SSH_USERNAME = "g2_718281828nding"
+DESTINATION_PATH = "/home/shared/awsServerEditor.js" #check this one later, maybe still on g2_nding on default
 
 # STARTUP_SCRIPT = """#!/bin/bash
 # echo "Hello from startup script!" >> /tmp/hello_startup.txt
@@ -39,6 +40,21 @@ DESTINATION_PATH = "/home/" + SSH_USERNAME + "/awsServerEditor.js" #check this o
 STARTUP_SCRIPT = """#!/bin/bash
 set -e
 exec > /var/log/startup-script.log 2>&1
+
+
+sudo adduser --disabled-password --gecos "" shareduser
+sudo usermod -aG sudo shareduser
+sudo groupadd sharedgroup
+
+sudo usermod -aG sharedgroup AdamZ
+sudo usermod -aG sharedgroup shareduser
+# add more if you need any IMPORTANT
+
+sudo mkdir ./home/shared
+sudo chown :sharedgroup /home/shared
+sudo chmod 2775 /home/shared
+
+cd ./home/shared
 
 wait_for_apt() {
     while sudo fuser /var/lib/dpkg/lock-frontend >/dev/null 2>&1 || sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do
@@ -57,14 +73,12 @@ wait_for_apt
 
 sudo apt-get install -y nodejs npm
 
-npm install express cors
+sudo npm install cors express
 
 echo "Startup script completed at $(date)"
 
-node awsServerEditor.js
+sudo nohup node awsServerEditor.js > awsServerEditor.log 2>&1 &
 """
-
-
 
 
 
