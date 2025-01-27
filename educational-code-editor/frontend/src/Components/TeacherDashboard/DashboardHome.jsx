@@ -1,19 +1,41 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useUser } from '../../UserContext';
-import { db } from '../../Firebase/firebase';
-import { addDoc, doc, setDoc, getDoc, updateDoc, collection } from 'firebase/firestore';
+import { onAuthStateChanged } from 'firebase/auth';
+import { doc, setDoc, getDoc, updateDoc, collection } from 'firebase/firestore';
+import {  db, auth } from '../../Firebase/firebase';
 
 import NavBar from 'Components/NavBar/NavBar';
 import './DashboardHome.css';
 
 const DashboardHome = () => {
 	const navigate = useNavigate();
-	const { userEmail } = useUser();
+	const [userEmail, setUserEmail] = useState('');
 	const [isModalOpen, setIsModalOpen] = useState(false);
 	const [newCourseName, setNewCourseName] = useState('');
 	const [teacherCourses, setTeacherCourses] = useState([]);
 
+	useEffect(() => {
+		// Monitor authentication state
+		const unsubscribe = onAuthStateChanged(auth, (user) => {
+			if (user) {
+				setUserEmail(user.email); // Set the user's email
+			} else {
+				setUserEmail(null); // Clear user email if not authenticated
+				navigate('/login'); // Redirect to login
+			}
+			console.log(userEmail)
+		});
+	
+		// Cleanup function
+		return () => {
+			setUserEmail(null); // Reset userEmail to null on unmount
+			unsubscribe(); // Unsubscribe from onAuthStateChanged
+		};
+	}, [navigate]);
+	
+	
+
+	// Fetch teacher courses from Firestore
 	useEffect(() => {
 		const fetchTeacherCourses = async () => {
 			if (userEmail) {
@@ -32,43 +54,50 @@ const DashboardHome = () => {
 			}
 		};
 		fetchTeacherCourses();
-  	}, [userEmail]);
+	}, [userEmail]);
 
-	  const handleCreateCourse = async () => {
+	const handleCreateCourse = async () => {
 		if (newCourseName.trim()) {
 			try {
 				const teacherRef = doc(db, 'users', userEmail);
 				const teacherSnap = await getDoc(teacherRef);
-		
+	
 				if (teacherSnap.exists()) {
+					// Default to an empty array if courses do not exist
 					const currentCourses = teacherSnap.data().courses || [];
-					const updatedCourses = [...currentCourses, newCourseName];
-			
+					
+					// Add the new course
+					const updatedCourses = Array.isArray(currentCourses)
+						? [...currentCourses, newCourseName]
+						: [newCourseName]; // Fallback if currentCourses is not an array
+	
+					// Update the Firestore document
 					await updateDoc(teacherRef, { courses: updatedCourses });
-			
+	
+					// Create the new course document in the 'courses' collection
 					const courseRef = doc(db, 'courses', newCourseName);
 					await setDoc(courseRef, {});
-			
-					// Only the "teachers" subcollection is created as there is a document added to it
-					// Firestore does not create empty subcollections. The other documents will be created when the teacher adds students, assignments, etc.
+	
+					// Add subcollections for the new course
 					const subcollections = ['assignments', 'groups', 'students', 'teachers', 'sessions'];
 					for (const subcollection of subcollections) {
 						const subcollectionRef = collection(courseRef, subcollection);
-			
+	
 						if (subcollection === 'teachers') {
 							const teacherDocRef = doc(subcollectionRef, userEmail);
 							await setDoc(teacherDocRef, {});
 						}
 					}
-			
+	
+					// Update local state
 					setTeacherCourses(updatedCourses);
 					setNewCourseName('');
 					setIsModalOpen(false);
 				} else {
-					console.error("User document not found.");
+					console.error('User document not found.');
 				}
 			} catch (error) {
-				console.error("Error updating courses:", error);
+				console.error('Error updating courses:', error);
 			}
 		}
 	};
@@ -82,23 +111,19 @@ const DashboardHome = () => {
 		<div>
 			<NavBar />
 			<div className="courses-layout">
-					<header className="courses-header">
-						<h1>Courses</h1>
-						<button className="create-course-btn" onClick={() => setIsModalOpen(true)}>
-							Create Course
-						</button>
-					</header>
+				<header className="courses-header">
+					<h1>Courses</h1>
+					<button className="create-course-btn" onClick={() => setIsModalOpen(true)}>
+						Create Course
+					</button>
+				</header>
 
 				<div className="courses-grid">
 					{teacherCourses && teacherCourses.length > 0 ? (
 						teacherCourses.map((course, index) => (
-						<div
-							key={index}
-							className="course-card"
-							onClick={() => handleCourseClick(course)}
-						>
-							{course}
-						</div>
+							<div key={index} className="course-card" onClick={() => handleCourseClick(course)}>
+								{course}
+							</div>
 						))
 					) : (
 						<div>
@@ -107,25 +132,25 @@ const DashboardHome = () => {
 				</div>
 
 				{isModalOpen && (
-				<div className="modal-overlay">
-					<div className="modal-content">
-						<h2>Create Course</h2>
-						<label htmlFor="course-name">Course Name</label>
-						<input
+					<div className="modal-overlay">
+						<div className="modal-content">
+							<h2>Create Course</h2>
+							<label htmlFor="course-name">Course Name</label>
+							<input
 								id="course-name"
 								type="text"
 								value={newCourseName}
 								onChange={(e) => setNewCourseName(e.target.value)}
 								className="course-input"
-						/>
-						<button className="create-btn" onClick={handleCreateCourse}>
+							/>
+							<button className="create-btn" onClick={handleCreateCourse}>
 								Create
-						</button>
-						<button className="close-btn" onClick={() => setIsModalOpen(false)}>
+							</button>
+							<button className="close-btn" onClick={() => setIsModalOpen(false)}>
 								Close
-						</button>
+							</button>
+						</div>
 					</div>
-				</div>
 				)}
 			</div>
 		</div>
