@@ -24,16 +24,6 @@ const createUser = async (email, password, firstName, lastName, isTeacher, cours
   try {
     // Create user with email and password
     const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-    const user = userCredential.user;
-
-    // Add user data to Firestore
-    await db.collection("users").doc(user.email).set({
-      firstName,
-      lastName,
-      password,
-      isTeacher,
-      courses,
-    });
 
     return { success: true, message: "User created successfully!" };
   } catch (error) {
@@ -43,28 +33,11 @@ const createUser = async (email, password, firstName, lastName, isTeacher, cours
 
 // Function for user login
 const loginUser = async (email, password) => {
-  try {
-    // Sign in with email and password
-    const userCredential = await signInWithEmailAndPassword(auth, email, password);
-    const user = userCredential.user;
-
-    // Fetch user data from Firestore
-    const userDoc = await db.collection("users").doc(user.email).get();
-    const userData = userDoc.data();
-
-    return {
-      success: true,
-      message: "Login successful",
-      user: {
-        email: user.email,
-        firstName: userData.firstName,
-        lastName: userData.lastName,
-        isTeacher: userData.isTeacher,
-      },
-    };
-  } catch (error) {
-    return { success: false, error: error.message };
-  }
+    try {
+      const userCredential = await signInWithEmailAndPassword(auth, email, password);
+    } catch (error){
+      return { success: false, error: error.message };
+    }
 };
 
 // Export functions and db for use in other parts of the app

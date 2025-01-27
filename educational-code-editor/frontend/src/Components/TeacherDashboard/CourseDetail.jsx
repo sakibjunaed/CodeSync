@@ -3,16 +3,14 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { FaChevronDown, FaChevronUp } from 'react-icons/fa';
 
 import NavBar from 'Components/NavBar/NavBar';
-import { useUser } from '../../UserContext';
 import { db } from '../../Firebase/firebase';
-import { doc, setDoc, getDocs, collection } from 'firebase/firestore';
+import { doc, setDoc, getDocs, getDoc, collection } from 'firebase/firestore';
 
 import './CourseDetail.css';
 
 const CourseDetail = () => {
     const { courseName } = useParams();
     const navigate = useNavigate();
-    const { userEmail } = useUser();
 
     const [isSessionOpen, setIsSessionOpen] = useState(false);
     const [isJoinProjectOpen, setIsJoinProjectOpen] = useState(false);
@@ -26,15 +24,26 @@ const CourseDetail = () => {
 
     const [assignments, setAssignments] = useState([]);
     const [sessions, setSessions] = useState([]);
+    const [students, setStudents] = useState([]);
     const [projectData, setProjectData] = useState({ assignment: '', group: '' });
     const [newStudentEmail, setNewStudentEmail] = useState('');
-
-    const students = [
-        { firstName: 'John', lastName: 'Smith', email: 'johnsmith@example.com' },
-        { firstName: 'Jane', lastName: 'Doe', email: 'janedoe@example.com' },
-    ];
+    const [addStudentError, setAddStudentError] = useState('');
 
     useEffect(() => {
+        const fetchStudents = async () => {
+            try {
+                const studentsRef = collection(db, `courses/${courseName}/students`);
+                const querySnapshot = await getDocs(studentsRef);
+                const fetchedStudents = querySnapshot.docs.map((doc) => ({
+                    email: doc.id,
+                    ...doc.data(),
+                }));
+                setStudents(fetchedStudents);
+            } catch (error) {
+                console.error('Error fetching students:', error.message);
+            }
+        };
+
         const fetchAssignments = async () => {
             try {
                 const assignmentsRef = collection(db, `courses/${courseName}/assignments`);
@@ -63,6 +72,7 @@ const CourseDetail = () => {
             }
         };
 
+        fetchStudents();
         fetchAssignments();
         fetchSessions();
     }, [courseName]);
@@ -76,6 +86,49 @@ const CourseDetail = () => {
     };
     const goToCreateAssignment = () => {
         navigate(`/teacher/${courseName}/create-assignment`);
+    };
+
+    const addStudent = async () => {
+        setAddStudentError('');
+        try {
+            const studentRef = doc(db, `courses/${courseName}/students`, newStudentEmail);
+            const existingStudentSnap = await getDoc(studentRef);
+
+            if (existingStudentSnap.exists()) {
+                setAddStudentError('The student is already enrolled in this course.');
+                return;
+            }
+
+            const userDocRef = doc(db, 'users', newStudentEmail);
+            const userDocSnap = await getDoc(userDocRef);
+
+            if (!userDocSnap.exists()) {
+                setAddStudentError('The email does not exist in the system.');
+                return;
+            }
+
+            const userData = userDocSnap.data();
+            if (userData.isTeacher) {
+                setAddStudentError('The user is a teacher and cannot be added as a student.');
+                return;
+            }
+
+            await setDoc(studentRef, {
+                firstName: userData.firstName,
+                lastName: userData.lastName,
+            });
+
+            setStudents((prevStudents) => [
+                ...prevStudents,
+                { email: newStudentEmail, firstName: userData.firstName, lastName: userData.lastName },
+            ]);
+
+            setNewStudentEmail('');
+            alert('Student added successfully!');
+        } catch (error) {
+            console.error('Error adding student:', error.message);
+            setAddStudentError('Error adding student: ' + error.message);
+        }
     };
 
     const createSession = async () => {
@@ -322,8 +375,11 @@ const CourseDetail = () => {
                                     className="course-input"
                                 />
                             </label>
-                            <button className="modal-btn">Add</button>
-                            <button onClick={handleAddStudentToggle} className="modal-btn">Close</button>
+                            {addStudentError && <p className="error-message">{addStudentError}</p>}
+                            <div class="modal-btn-container">
+                                <button onClick={addStudent} className="modal-btn">Add</button>
+                                <button onClick={handleAddStudentToggle} className="modal-btn">Close</button>
+                            </div>
                         </div>
                     </div>
                 )}
