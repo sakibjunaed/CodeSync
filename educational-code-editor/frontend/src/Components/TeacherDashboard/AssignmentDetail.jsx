@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { db } from '../../Firebase/firebase'; // Adjust the import based on your Firebase setup
-import { doc, getDoc } from 'firebase/firestore';
+import { db } from '../../Firebase/firebase';
+import { doc, getDoc, deleteDoc } from 'firebase/firestore';
 
 import NavBar from 'Components/NavBar/NavBar';
 
@@ -29,7 +29,7 @@ const AssignmentDetail = () => {
                 if (docSnap.exists()) {
                     setAssignmentData(docSnap.data());
                 } else {
-                    console.error("No such document!");
+                    console.error('No such document!');
                 }
             } catch (error) {
                 console.error("Error fetching assignment data:", error);
@@ -43,8 +43,20 @@ const AssignmentDetail = () => {
         navigate(`/teacher/${courseName}/${assignmentName.replace(/\s+/g, '-')}/edit-assignment`);
     };
 
-    const handleDeleteAssignment = () => {
-        console.log("Delete assignment clicked");
+    // Delete Assignment from Firestore
+    const handleDeleteAssignment = async () => {
+        const confirmDelete = window.confirm('Are you sure you want to delete this assignment?');
+        if (!confirmDelete) return;
+
+        try {
+            const assignmentRef = doc(db, 'courses', courseName, 'assignments', assignmentName.replace(/-/g, ' '));
+            await deleteDoc(assignmentRef);
+            alert('Assignment deleted successfully!');
+            navigate(`/teacher/${courseName}`); // Redirect to course page after deletion
+        } catch (error) {
+            console.error('Error deleting assignment:', error);
+            alert('Failed to delete assignment. Please try again.');
+        }
     };
 
     const goToGroup = (groupNumber) => {
