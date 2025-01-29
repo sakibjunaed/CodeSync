@@ -13,7 +13,7 @@ import { saveFile, loadFile } from "./../Util/FileOperation.js";
 
 const sendTextToServer = async (text, filename) => {
     try {
-      const response = await fetch('http://35.225.79.127:5031/write-file', {
+      const response = await fetch('http://34.55.101.252:5031/write-file', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
