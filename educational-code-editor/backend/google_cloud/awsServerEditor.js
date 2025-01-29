@@ -16,7 +16,6 @@ app.use(express.json());
 // acutally this need to be flexible when deployed in scale
 app.use(cors({
   origin: [
-    'http://35.225.79.127',
     'http://localhost:3000'
   ]
 }));
@@ -40,7 +39,7 @@ app.post('/write-file', (req, res) => {
 
 
 app.post('/execute-command', (req, res) => {
-  // LOOK INTO node-pty, also, right now this is not a real terminal, it's just a child process that close upon executation
+  // right now this is not a real terminal, it's just a child process that close upon executation
 
   const { command } = req.body;
 
