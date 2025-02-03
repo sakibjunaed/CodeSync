@@ -514,7 +514,7 @@ const AssignmentDetails = () => {
                         </tr>
                     </thead>
                     <tbody>
-                        {(Object.keys(teamInfo).length === 0) ? 'Loading...' : (teamInfo.members.map((item, index) => (
+                        {(Object.keys(teamInfo).length === 0) ? console.log("Loading"): (teamInfo.members.map((item, index) => (
                         <tr key={index}>
                             <td className='cellData'>{item.fullName}</td>
                             <td className='cellData'> {item.email}</td>
