@@ -5,11 +5,11 @@ import NavBar from 'Components/NavBar/NavBar';
 
 const Lessons = () => {
     const location = useLocation();
-    const { courseCode } = location.state || {}; 
+    const { courseCode, email } = location.state || {}; 
 
     const navigate = useNavigate();
     const handleDivClick = (courseCode) => {
-        navigate(`/student/${courseCode}/assignments`, { state: { courseCode } });
+        navigate(`/student/${courseCode}/assignments`, { state: { courseCode, email } });
     };
 
     const pastLessons = ['Lesson 1', 'Lesson 2', 'Lesson 3',]
