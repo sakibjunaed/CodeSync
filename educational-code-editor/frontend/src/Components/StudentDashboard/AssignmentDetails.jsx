@@ -8,6 +8,8 @@ import NavBar from 'Components/NavBar/NavBar';
 import './AssignmentDetails.css'
 
 const AssignmentDetails = () => {
+
+    const navigate = useNavigate();
     const location = useLocation();
     const { courseCode, assignmentNumber, email } = location.state || {}; 
 
@@ -359,6 +361,28 @@ const AssignmentDetails = () => {
 
     }
 
+    const handleEnterEditorClick = () => {
+        navigate('/editor')
+    }
+
+    function formatToEST(dateString) {
+        if(dateString != undefined){
+            const date = new Date(dateString); 
+        
+            const options = {
+                year: "numeric",
+                month: "short",
+                day: "numeric",
+                hour: "numeric",
+                minute: "2-digit",
+                hour12: true,
+                timeZone: "America/New_York" 
+            };
+            
+            return new Intl.DateTimeFormat("en-US", options).format(date);
+        }
+    }
+
     const noTeamPage = () => {
         return (
             <div>
@@ -381,7 +405,7 @@ const AssignmentDetails = () => {
                         Date Posted:
                         </div>
                         <div className='datePosted'>
-                            {format(Date(assignmentDetails.datePosted), 'dd-MM-yy HH:mm')}
+                            {formatToEST(assignmentDetails.startDate)}
                         </div>
                     </div>
                     <div className='dueDateContainer'>
@@ -389,7 +413,7 @@ const AssignmentDetails = () => {
                         Due Date:
                         </div>
                         <div className='dueDate'>
-                            {format(Date(assignmentDetails.datePosted), 'dd-MM-yy HH:mm')}
+                            {formatToEST(assignmentDetails.endDate)}
                         </div>
                     </div>
                 </div>
@@ -443,7 +467,7 @@ const AssignmentDetails = () => {
                         Assignment {assignmentNumber}
                     </div>
                     <div style={{marginLeft: '430px'}}>
-                        <button className='enterEditorButton'>Enter Editor</button>
+                        <button className='enterEditorButton' onClick={() => handleEnterEditorClick()}>Enter Editor</button>
                     </div>
                     <div style={{marginLeft: '50px'}}>
                         <button className='viewMetricsButton'>View Metrics</button>
@@ -461,15 +485,15 @@ const AssignmentDetails = () => {
                         Date Posted:
                         </div>
                         <div className='datePosted'>
-                            31-10-2024
+                            {formatToEST(assignmentDetails.startDate)}
                         </div>
                     </div>
                     <div className='dueDateContainer'>
                         <div className='dueDateTitle'>
-                        Due Date:
+                        Due Date: 
                         </div>
                         <div className='dueDate'>
-                            31-11-2024
+                            {formatToEST(assignmentDetails.endDate)}
                         </div>
                     </div>
                 </div>
