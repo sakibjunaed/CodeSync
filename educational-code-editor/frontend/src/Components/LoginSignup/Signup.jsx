@@ -77,7 +77,7 @@ const Signup = (props) => {
       if (isTeacher) {
         navigate("/teacher/dashboard");
       } else {
-        navigate("/student/dashboard");
+        navigate("/student/dashboard", { state: { email } });
       }
     } catch (error) {
       console.error("Error signing up:", error.message);
@@ -126,7 +126,7 @@ const Signup = (props) => {
       if (userData.isTeacher) {
         navigate("/teacher/dashboard");
       } else {
-        navigate("/student/dashboard");
+        navigate("/student/dashboard", { state: { email } });
       }
     } catch (error) {
       console.error("Error signing in:", error.message);
