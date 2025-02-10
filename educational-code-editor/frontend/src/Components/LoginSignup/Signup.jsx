@@ -4,6 +4,7 @@ import './Signup.css';
 import bcrypt from 'bcryptjs';  // Import bcrypt for password hashing
 import { db } from '../../Firebase/firebase'; // Firebase Firestore initialization
 import { doc, setDoc, getDoc } from 'firebase/firestore';
+import { loginUser, createUser } from '../../Firebase/firebase';
 
 const Signup = (props) => {
   const [action, setAction] = useState("Sign in");
@@ -19,8 +20,8 @@ const Signup = (props) => {
   useEffect(() => {
     setAction(props.action);
   }, [props.action]);
-
   const [errors, setErrors] = useState("");
+
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setFormData({
@@ -69,12 +70,14 @@ const Signup = (props) => {
         password: hashedPassword, // Store hashed password
         courses: {},
       });
-
-      console.log("User created successfully.");
+      const result = await createUser(email, password, firstName, lastName, isTeacher, {});
+      if (result.success){
+        console.log("User created successfully.");
+      }
       if (isTeacher) {
         navigate("/teacher/dashboard");
       } else {
-        navigate("/student/dashboard");
+        navigate("/student/dashboard", { state: { email } });
       }
     } catch (error) {
       console.error("Error signing up:", error.message);
@@ -84,7 +87,6 @@ const Signup = (props) => {
 
   const handleSignInClick = async () => {
     const { email, password } = formData;
-
     if (email.length === 0 && password.length === 0) {
       setErrors("Both fields are empty");
       return;
@@ -120,10 +122,11 @@ const Signup = (props) => {
       }
 
       console.log("Login successful.");
+	  loginUser(email, password)
       if (userData.isTeacher) {
         navigate("/teacher/dashboard");
       } else {
-        navigate("/student/dashboard");
+        navigate("/student/dashboard", { state: { email } });
       }
     } catch (error) {
       console.error("Error signing in:", error.message);
@@ -131,15 +134,18 @@ const Signup = (props) => {
     }
   };
 
+  const handleForgotPasswordClick = async () => {
+      navigate("/forgot-password");
+  };
+
   return (
     <div className="container">
       <div className="header">
-        <div className="entrymessage">
-          {action === "Sign up" ? "Sign up" : "Sign in"}:
-        </div>
+        <div className="entrymessage">{action === "Sign up" ? "Sign up" : "Sign in"}:</div>
       </div>
+
       <div className="inputs">
-        {action === "Sign up" ? (
+        {action === "Sign up" && (
           <>
             <div className="name">
               <input
@@ -160,9 +166,8 @@ const Signup = (props) => {
               />
             </div>
           </>
-        ) : (
-          <div></div>
         )}
+
         <div className="email">
           <input
             type="email"
@@ -181,22 +186,18 @@ const Signup = (props) => {
             onChange={handleInputChange}
           />
         </div>
-        {action === "Sign up" ? (
+
+        {action === "Sign up" && (
           <div className="role">
-            <select
-              name="role"
-              value={formData.role}
-              onChange={handleInputChange}
-            >
+            <select name="role" value={formData.role} onChange={handleInputChange}>
               <option value="">Select Role</option>
               <option value="student">Student</option>
               <option value="teacher">Teacher</option>
             </select>
           </div>
-        ) : (
-          <></>
         )}
       </div>
+
       <div className="SubmitButtons">
         {action === "Sign up" ? (
           <>
@@ -209,23 +210,24 @@ const Signup = (props) => {
             <button className="signup" onClick={handleSignInClick}>Sign In</button>
           </>
         )}
-        <div className="orText"> or </div>
+
+        <div className="orText">or</div>
         {action === "Sign up" ? (
           <button className="signupGoogle">Sign Up with Google</button>
         ) : (
           <button className="signupGoogle">Sign In with Google</button>
         )}
+
         <div className="backuplogin">
-          {action === "Sign up" ? (
-            <div className="questionText"> Already have an account?</div>
-          ) : (
-            <div className="questionText"> Don't have an account yet?</div>
-          )}
-          {action === "Sign up" ? (
-            <div className="loginInstead" onClick={() => setAction("Sign in")}> Log in</div>
-          ) : (
-            <div className="loginInstead" onClick={() => setAction("Sign up")}> Join now</div>
-          )}
+          <div className="questionText">
+            {action === "Sign up" ? "Already have an account?" : "Don't have an account yet?"}
+          </div>
+          <div
+            className="loginInstead"
+            onClick={() => setAction(action === "Sign up" ? "Sign in" : "Sign up")}
+          >
+            {action === "Sign up" ? "Log in" : "Join now"}
+          </div>
         </div>
       </div>
     </div>

@@ -1,15 +1,38 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import './Courses.css'
 import NavBar from 'Components/NavBar/NavBar';
+import { db } from '../../Firebase/firebase'; // Firebase Firestore initialization
+import { doc, setDoc, getDoc, collection, getDocs, updateDoc } from 'firebase/firestore';
 
 const Courses = () => {
 
-    const enrolledCourses = ['APS360', 'CSC343']
-    const availableCourses = ['ECE461', 'ECE421', 'ECE344', 'ECE345']
+    const location = useLocation();
+    const { email } = location.state || {}; 
+
+    const backend = 'http://localhost:8000'
+    const [availableCourses, setAvailableCourses] = useState([]);
+    const [enrolledCourses, setEnrolledCourses] = useState([]);
+
+    useEffect(() => {
+        async function fetchAvailableCourses() {
+            const coursesDocs = await getDocs(collection(db, 'courses'))
+            let courseIds = []
+            coursesDocs.forEach((doc) => courseIds.push(doc.id))
+            setAvailableCourses(courseIds)
+        }
+
+        async function fetchEnrolledCourses() {
+            const userDoc = await getDoc(doc(db, 'users', email))
+            const enrolledCourses = Object.keys(userDoc.data().courses)
+            setEnrolledCourses(enrolledCourses)
+        }
+
+        fetchAvailableCourses()
+        fetchEnrolledCourses()
+    }, [])
 
     const [inputValue, setInputValue] = useState('');
-    const [divs, setDivs] = useState(enrolledCourses);
     
     const navigate = useNavigate();
 
@@ -20,8 +43,21 @@ const Courses = () => {
     const handleSubmit = (e) => {
         e.preventDefault();
         if (inputValue.trim() && availableCourses.includes(inputValue)) {
-            setDivs([...divs, inputValue]);
-            setInputValue('');
+
+            if(enrolledCourses.includes(inputValue)) {
+                alert(`Already enrolled in ${inputValue}`)
+            }
+
+            else{
+                async function enrollCourse() {
+                    const userDoc = doc(db, 'users', email)
+                    await updateDoc(userDoc, {[`courses.${inputValue}`]: 0})
+                }
+
+                setEnrolledCourses([...enrolledCourses, inputValue])
+                setInputValue('');
+                enrollCourse()
+            }
         }
         else{
             alert('Course Not Found')
@@ -29,7 +65,7 @@ const Courses = () => {
     };
 
     const handleDivClick = (courseCode) => {
-        navigate(`/student/${courseCode}/lessons`, { state: { courseCode } }); 
+        navigate(`/student/${courseCode}/lessons`, { state: { courseCode, email } }); 
     };
 
     return (
@@ -39,7 +75,7 @@ const Courses = () => {
                 Courses
             </div>
             <div className="divContainer">
-                {divs.map((text, index) => (
+                {enrolledCourses.map((text, index) => (
                     <div key={index} className="clickableDiv" onClick={() => handleDivClick(text)}>
                         {text}
                     </div>

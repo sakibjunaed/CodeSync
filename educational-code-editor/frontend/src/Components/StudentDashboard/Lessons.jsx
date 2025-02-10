@@ -1,20 +1,69 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import './Lessons.css'
 import NavBar from 'Components/NavBar/NavBar';
+import { collection, getDocs, doc } from 'firebase/firestore';
+import { db } from '../../Firebase/firebase'; // Firebase Firestore initialization
 
 const Lessons = () => {
     const location = useLocation();
-    const { courseCode } = location.state || {}; 
+    const { courseCode, email } = location.state || {}; 
 
     const navigate = useNavigate();
     const handleDivClick = (courseCode) => {
-        navigate(`/student/${courseCode}/assignments`, { state: { courseCode } });
+        navigate(`/student/${courseCode}/assignments`, { state: { courseCode, email } });
     };
+
+    const handleEnterEditorClick = () => {
+        navigate('/editor')
+    }
+
+    const [lessons, setLessons] = useState([]);
+
+    useEffect(() => {
+        
+        async function fetchLessonDetails() {
+
+            const coursesDocRef = doc(db, "courses", courseCode)
+            const sessionsColRef = collection(coursesDocRef, "sessions")
+            const sessionsSnapshot = await getDocs(sessionsColRef)
+            
+            let lessonDetails = []
+
+            sessionsSnapshot.forEach((doc) => {
+                let lessonInfo = {}
+                lessonInfo.name = doc.id
+                lessonInfo.startTime = doc.data().startDateTime
+                lessonInfo.endTime = doc.data().endDateTime
+                lessonDetails.push(lessonInfo)
+            })
+
+            setLessons(lessonDetails)
+        }
+
+        fetchLessonDetails()        
+    }, [])
 
     const pastLessons = ['Lesson 1', 'Lesson 2', 'Lesson 3',]
     const nextLessons = [{name: 'Lesson 4', date: '2025-10-10 9:00am EST'}, {name: 'Lesson 5', date: '2025-10-31 9:00am EST'}, {name: 'Lesson 6', date: '2025-11-21 9:00am EST'},]
    
+
+    function formatToEST(dateString) {
+        const date = new Date(dateString); 
+    
+        const options = {
+            year: "numeric",
+            month: "short",
+            day: "numeric",
+            hour: "numeric",
+            minute: "2-digit",
+            hour12: true,
+            timeZone: "America/New_York" 
+        };
+    
+        return new Intl.DateTimeFormat("en-US", options).format(date);
+    }
+
     return (
         <div>
             <NavBar />
@@ -35,12 +84,12 @@ const Lessons = () => {
                         Previous Sessions
                     </div>
                     <div className='previousSessions'>    
-                        {pastLessons.map((number) => (
-                                <div key={number} className='sessionBox'>
+                        {lessons.filter(lesson => new Date(lesson.endTime) < new Date()).map((lesson) => (
+                                <div className='sessionBox'>
                                     <div className='lessonTitle'>
-                                        {number}
+                                        {lesson.name}
                                     </div>
-                                    <button className='button'>
+                                    <button className='button' onClick={() => handleEnterEditorClick()}>
                                         Enter editor
                                     </button>
                                 </div>
@@ -50,13 +99,13 @@ const Lessons = () => {
                         Live & Upcoming Sessions
                     </div>
                     <div className='nextSessionsContainer'>    
-                        {nextLessons.map((number) => (
-                                <div key={number.name} className='nextSessionBox'>
+                        {lessons.filter(lesson => new Date(lesson.endTime) >= new Date()).map((lesson) => (
+                                <div className='nextSessionBox'>
                                     <div className='lessonTitle'>
-                                        {number.name}
+                                        {lesson.name}
                                     </div>
                                     <div className='nextSessionDate'>
-                                        Starting: {number.date}
+                                        Starting: {formatToEST(lesson.startTime)}
                                     </div>
                                 </div>
                             ))}
