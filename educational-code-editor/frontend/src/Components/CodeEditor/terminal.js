@@ -1,12 +1,11 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Terminal } from 'xterm';
 import { FitAddon } from 'xterm-addon-fit';
 import 'xterm/css/xterm.css';
 
-const TerminalComponent = () => {
+const TerminalComponent = ({ serverAddress, onServerAddressChange }) => {
   const terminalRef = useRef(null);
   const fitAddon = new FitAddon();
-  const [serverAddress, setServerAddress] = useState('35.225.79.127'); // Default
 
   useEffect(() => {
     const terminal = new Terminal({
@@ -20,9 +19,9 @@ const TerminalComponent = () => {
 
     terminal.loadAddon(fitAddon);
     terminal.open(terminalRef.current);
-    fitAddon.fit(); 
+    fitAddon.fit();
 
-    terminal.write(`(Debug Method not secure) Connected to server: ${serverAddress}\r\n`);
+    terminal.write(`(Debug) Connected to server: ${serverAddress}\r\n`);
 
     let inputBuffer = '';
 
@@ -36,17 +35,20 @@ const TerminalComponent = () => {
           .then((response) => response.text())
           .then((output) => {
             terminal.write(`\r\n${output}\r\n`);
-            writePrompt(terminal); // Re-display prompt after command output
+            writePrompt(terminal);
           })
           .catch((err) => {
             terminal.write(`\r\nError: ${err.message}\r\n`);
-            writePrompt(terminal); // Re-display prompt after error
+            writePrompt(terminal);
           });
-        inputBuffer = ''; // Clear buffer after output
+
+        // Reset input buffer
+        inputBuffer = '';
       } else if (data === '\u007F') {
+        // Handle Backspace
         if (inputBuffer.length > 0) {
           inputBuffer = inputBuffer.slice(0, -1);
-          terminal.write('\b \b'); // Erase last character visually
+          terminal.write('\b \b');
         }
       } else {
         inputBuffer += data;
@@ -54,32 +56,26 @@ const TerminalComponent = () => {
       }
     });
 
-    const handleResize = () => {
-      fitAddon.fit();
-    };
+    function writePrompt(term) {
+      term.write('\r\n> ');
+    }
+
+    const handleResize = () => fitAddon.fit();
     window.addEventListener('resize', handleResize);
 
     return () => {
       window.removeEventListener('resize', handleResize);
       terminal.dispose();
     };
-  }, [serverAddress]); // Re-run effect if serverAddress changes
-
-  const writePrompt = (terminal) => {
-    terminal.write('\r\n> ');
-  };
+  }, [serverAddress, fitAddon]);
 
   const handleServerChange = (event) => {
-    setServerAddress(event.target.value); // Update server address
+    onServerAddressChange(event.target.value); 
   };
 
   return (
     <div>
-      <div
-        style={{
-          marginBottom: '10px',
-        }}
-      >
+      <div style={{ marginBottom: '10px' }}>
         <label htmlFor="server-address">Server Address: </label>
         <input
           id="server-address"
@@ -105,7 +101,7 @@ const TerminalComponent = () => {
           borderRadius: '5px',
           boxShadow: '0 4px 8px rgba(0, 0, 0, 0.2)',
         }}
-      ></div>
+      />
     </div>
   );
 };
