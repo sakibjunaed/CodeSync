@@ -71,7 +71,7 @@ class EditorPage extends Component {
         body: JSON.stringify({ text, filename }),
       });
       if (response.ok) {
-        alert('File written successfully!');
+        console.log(('File written successfully!'));
       } else {
         alert('Failed to write file');
       }
