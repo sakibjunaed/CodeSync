@@ -11,6 +11,30 @@ import './EditorPage.css';
 import '@szhsin/react-menu/dist/index.css';
 import '@szhsin/react-menu/dist/transitions/zoom.css';
 
+
+
+const sendTextToServer = async (text, filename) => {
+  try {
+    const response = await fetch('http://34.55.101.252:5031/write-file', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ text, filename }),
+    });
+
+    if (response.ok) {
+      alert('File written successfully!');
+    } else {
+      alert('Failed to write file');
+    }
+  } catch (error) {
+    console.error('Error:', error);
+    alert('Error connecting to server');
+  }
+};
+
+
 class EditorPage extends Component {
   constructor(props) {
     super(props);
@@ -64,6 +88,17 @@ class EditorPage extends Component {
       await updateDoc(sessionRef, { code: value });
     }
   };
+  
+  //Merge this part with handleEditorChange
+  // handleEditorDidMount(editor, monaco) {
+  //   // Syncing for every character change, this is very excessive
+  //   editor.onDidChangeModelContent(() => {
+  //       console.log("Changed:", editor.getValue());
+  //       sendTextToServer(editor.getValue(), "NewUser.txt");
+  //   });
+  // }
+
+
 
   render() {
     const { editorContent } = this.state;
