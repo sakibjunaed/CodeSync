@@ -51,18 +51,6 @@ class EditorPage extends Component {
     }
   }
 
-  handleEditorChange = async (value) => {
-    this.setState({ editorContent: value });
-
-    const { sessionId, serverAddress } = this.state;
-    if (sessionId) {
-      const sessionRef = doc(db, "sessions", sessionId);
-      await updateDoc(sessionRef, { code: value });
-    }
-
-    this.sendTextToServer(value, "NewUser.txt", serverAddress);
-  };
-
   sendTextToServer = async (text, filename, serverAddr) => {
     try {
       const response = await fetch(`http://${serverAddr}:5031/write-file`, {
@@ -79,6 +67,28 @@ class EditorPage extends Component {
       console.error('Error:', error);
       alert('Error connecting to server');
     }
+  };
+
+  saveChanges = async (value) => {
+    const { sessionId, serverAddress } = this.state;
+    if (sessionId) {
+      const sessionRef = doc(db, "sessions", sessionId);
+      await updateDoc(sessionRef, { code: value });
+    }
+
+    this.sendTextToServer(value, "NewUser.txt", serverAddress);
+  };
+
+  handleEditorChange = (value) => {
+    this.setState({ editorContent: value });
+
+    if (this.debounceTimer) {
+      clearTimeout(this.debounceTimer);
+    }
+
+    this.debounceTimer = setTimeout(() => {
+      this.saveChanges(value);
+    }, 5000);
   };
 
   handleServerAddressChange = (newAddress) => {
