@@ -5,7 +5,7 @@ import Editor from '@monaco-editor/react';
 import MenuBar from './MenuBar';
 import Chatbox from './Chatbox';
 import VideoChat from './VideoChat';
-import TerminalComponent from './TerminalComponent';
+import TerminalComponent from './terminal.js';
 import FileExplorer from './FileExplorer';
 import './EditorPage.css';
 import '@szhsin/react-menu/dist/index.css';
@@ -88,7 +88,7 @@ class EditorPage extends Component {
       await updateDoc(sessionRef, { code: value });
     }
   };
-  
+
   //Merge this part with handleEditorChange
   // handleEditorDidMount(editor, monaco) {
   //   // Syncing for every character change, this is very excessive
