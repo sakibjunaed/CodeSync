@@ -5,7 +5,7 @@ import Editor from '@monaco-editor/react';
 import MenuBar from './MenuBar';
 import Chatbox from './Chatbox';
 import VideoChat from './VideoChat';
-import TerminalComponent from './TerminalComponent'; // Updated import
+import TerminalComponent from './TerminalComponent';
 import FileExplorer from './FileExplorer';
 
 import './EditorPage.css';
@@ -18,12 +18,11 @@ class EditorPage extends Component {
     this.state = {
       sessionId: '', 
       editorContent: '// Start coding here!',
-      serverAddress: '34.55.101.252', // or '35.225.79.127' – your default
+      serverAddress: '34.55.101.252', 
     };
     this.unsubscribe = null;
   }
 
-  // 1) Collaboration: Join Firestore session
   handleJoinSession = async (sessionId) => {
     this.setState({ sessionId });
 
