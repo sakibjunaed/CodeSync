@@ -22,7 +22,7 @@ const TerminalComponent = ({ serverAddress, onServerAddressChange }) => {
     terminal.open(terminalRef.current);
     fitAddon.fit();
 
-    terminal.write(`(Debug) Connected to server: ${serverAddress}\r\n`);
+    terminal.write(`Connected to server: ${serverAddress}\r\n`);
 
     let inputBuffer = '';
 
