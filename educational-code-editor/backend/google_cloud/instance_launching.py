@@ -224,22 +224,16 @@ def run_command_via_ssh(ip_address, ssh_username, ssh_key_path, command):
     ssh_client.close()
 
 
-# Main Workflow
-
-if __name__ == "__main__":
-    # 1. Create the instance
+def initial_launching():
+    """first instance of launching incase no live instance is there"""
     operation = create_instance(PROJECT_ID, ZONE, INSTANCE_NAME)
     wait_for_operation(PROJECT_ID, ZONE, operation)
 
-    # 2. Retrieve the external IP
     ip_address = get_instance_external_ip(PROJECT_ID, ZONE, INSTANCE_NAME)
     print(f"Instance external IP is {ip_address}")
 
-    # Wait a bit for the VM to complete its startup sequence
-    # This delay helps ensure SSH is ready
     time.sleep(30)
 
-    # 3. Transfer file to the VM
     transfer_file_via_ssh(
         ip_address, 
         SSH_USERNAME, 
@@ -248,13 +242,10 @@ if __name__ == "__main__":
         DESTINATION_PATH
     )
 
-    # # Example: run a python script you just transferred
-    # # (Adjust for your environment, e.g. install python if needed)
-    # run_command_via_ssh(
-    #     ip_address,
-    #     SSH_USERNAME,
-    #     SSH_PRIVATE_KEY_PATH,
-    #     command=f"node {DESTINATION_PATH}"
-    # )
-
     print("All steps completed.")
+
+
+# Main Workflow
+
+if __name__ == "__main__":
+    initial_launching()
