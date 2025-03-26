@@ -24,7 +24,6 @@ const TerminalComponent = ({ serverAddress, onServerAddressChange }) => {
     terminal.loadAddon(fitAddon);
     terminal.open(terminalRef.current);
     
-    // Fit terminal after initial render
     const timeout = setTimeout(() => {
       fitAddon.fit();
       terminal.focus();
@@ -57,10 +56,10 @@ const TerminalComponent = ({ serverAddress, onServerAddressChange }) => {
           });
 
         inputBuffer = '';
-      } else if (data === '\u007F' || data === '\x08') { // Handle both Backspace and Delete keys
+      } else if (data === '\u007F' || data === '\x08') {
         if (inputBuffer.length > 0) {
           inputBuffer = inputBuffer.slice(0, -1);
-          terminal.write('\x1B[D \x1B[D'); // Proper ANSI escape sequence for backspace
+          terminal.write('\x1B[D \x1B[D');
         }
       } else if (data >= String.fromCharCode(0x20) && data <= String.fromCharCode(0x7E)) {
         inputBuffer += data;
