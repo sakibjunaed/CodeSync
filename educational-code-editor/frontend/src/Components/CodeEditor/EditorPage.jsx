@@ -62,7 +62,7 @@ const EditorPage = () => {
       await updateDoc(sessionRef, { code: value });
     }
 
-    sendTextToServer(value, "NewUser.txt", serverAddress);
+    sendTextToServer(value, "NewUser.py", serverAddress);
   };
 
   const sendTextToServer = async (text, filename, serverAddr) => {
