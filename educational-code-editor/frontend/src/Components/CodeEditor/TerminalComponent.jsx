@@ -66,7 +66,8 @@ const TerminalComponent = ({ serverAddress, onServerAddressChange }) => {
 
     return () => {
       window.removeEventListener('resize', handleResize);
-      terminal.dispose();
+      setTimeout(() => terminal.dispose(), 100);
+      //terminal.dispose();
     };
   }, [serverAddress, fitAddon]);
 
