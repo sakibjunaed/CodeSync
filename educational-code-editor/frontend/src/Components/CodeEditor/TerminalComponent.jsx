@@ -3,6 +3,24 @@ import { Terminal } from 'xterm';
 import { FitAddon } from 'xterm-addon-fit';
 import 'xterm/css/xterm.css';
 
+export async function runCommandSilently(serverAddress, command) {
+  try {
+    const response = await fetch(`http://${serverAddress}:5031/execute-command`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ command }),
+    });
+    if (!response.ok) {
+      throw new Error(`Server error: ${response.status}`);
+    }
+    const output = await response.text();
+    return output;
+  } catch (error) {
+    console.error('Error executing command:', error);
+    throw error; // or return an empty string
+  }
+}
+
 const TerminalComponent = ({ serverAddress, onServerAddressChange }) => {
   const terminalRef = useRef(null);
   const terminalInstance = useRef(null);

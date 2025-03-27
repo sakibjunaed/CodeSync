@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Box,
   List,
@@ -14,22 +14,56 @@ import ExpandLessIcon from '@mui/icons-material/ExpandLess';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import CloseIcon from '@mui/icons-material/Close';
 import './FileExplorer.css'; // Import CSS
+import { runCommandSilently } from './TerminalComponent'
 
-const FileExplorer = () => {
+const FileExplorer = ({serverAddress}) => {
   const [openFolders, setOpenFolders] = useState({});
+  const [files, setFiles] = useState([]);
 
-  const files = [
-    {
-      id: 'project-folder',
-      name: 'Project',
-      type: 'folder',
-      children: [
-        { id: 'index-file', name: 'index.js', type: 'file' },
-        { id: 'app-file', name: 'App.js', type: 'file' },
-        { id: 'styles-file', name: 'styles.css', type: 'file' },
-      ],
-    },
-  ];
+  async function fetchFilesAndBuildTree() {
+    try {
+      const lines = await runCommandSilently(serverAddress, "ls");
+      const lineSplitted = lines.split("\r\n");
+      const lineFiltered = lineSplitted.filter(filename => filename.endsWith(".py"));
+
+      const fileObjects = lineFiltered.map((filename, idx) => ({
+        id: `file-${idx}-${filename}`,
+        name: filename,
+        type: 'file'
+      }));
+
+      return [
+        {
+          id: 'project-folder',
+          name: 'Project',
+          type: 'folder',
+          children: fileObjects
+        }
+      ];
+    } catch (error) {
+      console.error('Error fetching files:', error);
+      return [];
+    }
+  }
+
+  useEffect(() => {
+    let timerId;
+
+    async function loadFiles() {
+      const newFiles = await fetchFilesAndBuildTree();
+      setFiles(newFiles);
+
+      // TODO: 10 seconds refresh is very very aggressive
+      timerId = setTimeout(loadFiles, 10000);
+    }
+
+    loadFiles();
+
+    return () => {
+      clearTimeout(timerId);
+    };
+  }, [serverAddress]);
+
 
   const toggleFolder = (folderId) => {
     console.log(`Toggling folder: ${folderId}`);
@@ -41,6 +75,7 @@ const FileExplorer = () => {
 
   const handleFileClick = (fileName) => {
     console.log(`File clicked: ${fileName}`);
+    runCommandSilently(serverAddress, "ls");
   };
 
   const renderFiles = (files) =>
