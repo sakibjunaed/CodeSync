@@ -2,13 +2,22 @@ import React, { useState } from 'react';
 import MenuButtonComponent from './MenuButtonComponent';
 import { Dialog, DialogActions, DialogContent, DialogTitle, Button, TextField } from '@mui/material'; // Import Dialog and related components
 
-const MenuBar = ({ onJoinSession }) => {
+const MenuBar = ({ onJoinSession, onCurFileNameChange, curFileName }) => {
     const [sessionId, setSessionId] = useState('');
     const [openModal, setOpenModal] = useState(false);  // State to control the modal visibility
+    
+    const [openModalFilename, setOpenModalFilename] = useState(false);  // for CurFileName
+    const [tempFileName, setTempFileName] = useState(curFileName);
 
     const fileMenuItems = [
         { label: 'New File', onClick: () => console.log('New File') },
-        { label: 'Open', onClick: () => console.log('Open File') },
+        {
+            label: 'Open',
+            onClick: () => {
+              setOpenModalFilename(true);
+              setTempFileName(curFileName);
+            }
+          },
         { label: 'Save As...', onClick: () => console.log('Save File') },
         { label: 'Open Recent', onClick: () => console.log('Open Recent') },
         { label: 'Move File to...', onClick: () => console.log('Move File') }
@@ -51,6 +60,13 @@ const MenuBar = ({ onJoinSession }) => {
         }
     };
 
+    const handleUpdateFilename = () => {
+        if (curFileName.trim()) {
+            onCurFileNameChange(tempFileName); // TODO
+            setOpenModalFilename(false);
+        }
+    };
+
     return (
         <div style={{ display: 'flex', padding: '10px', backgroundColor: '#EEE', color: '#fff' }}>
             <MenuButtonComponent label="File" items={fileMenuItems} />
@@ -77,6 +93,28 @@ const MenuBar = ({ onJoinSession }) => {
                     </Button>
                     <Button onClick={handleJoin} color="primary">
                         Join Session
+                    </Button>
+                </DialogActions>
+            </Dialog>
+
+            <Dialog open={openModalFilename} onClose={() => setOpenModalFilename(false)}>
+                <DialogTitle>Set Filename</DialogTitle>
+                <DialogContent>
+                    <TextField
+                        label="FileName"
+                        fullWidth
+                        // tempFileName is our local input
+                        value={tempFileName}
+                        // As the user types, update our local state
+                        onChange={(e) => setTempFileName(e.target.value)}
+                    />
+                </DialogContent>
+                <DialogActions>
+                    <Button onClick={() => setOpenModalFilename(false)} color="primary">
+                        Cancel
+                    </Button>
+                    <Button onClick={handleUpdateFilename} color="primary">
+                        Jump to this File
                     </Button>
                 </DialogActions>
             </Dialog>
