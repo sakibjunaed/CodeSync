@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { db } from '../../Firebase/firebase'; // Firebase Firestore initialization
 import { doc, setDoc, getDoc, collection, getDocs, updateDoc, deleteDoc, arrayRemove, arrayUnion } from 'firebase/firestore';
 import NavBar from 'Components/NavBar/NavBar';
+import EditorPage from 'Components/CodeEditor/EditorPage';
 
 import './AssignmentDetails.css'
 
@@ -12,7 +13,6 @@ const AssignmentDetails = () => {
     const location = useLocation();
     const { courseCode, assignmentNumber, email } = location.state || {}; 
 
-    const backend = 'http://localhost:8000'
     const [assignmentDetails, setAssignmentDetails] = useState({});
     const [userTeamId, setUserTeamId] = useState();
     const [teamInfo, setTeamInfo] = useState({});
@@ -20,7 +20,6 @@ const AssignmentDetails = () => {
     const [currentUserRole, setUserRole] = useState()
 
     useEffect(() => {
-        
         async function fetchTeamDetails() {
             const assignmentDoc = await getDoc(doc(db, 'courses', courseCode, 'assignments', assignmentNumber))
             setAssignmentDetails(assignmentDoc.data())
@@ -53,7 +52,6 @@ const AssignmentDetails = () => {
                 groupIds.push(doc.id)
             })
             let allGroups = []
-            //console.log(groupIds)
             for (const groupId of groupIds){
                 let teamInfo = {}
                 const groupDoc = await getDoc(doc(db, 'courses', courseCode, 'groups', groupId))
@@ -76,17 +74,8 @@ const AssignmentDetails = () => {
     const [inputValue, setInputValue] = useState('');
 
     var onATeam = userTeamId == 0 ? false : true
-    var teamNum = 4;  
-
-    const availableTeams = [
-        { number: 1, members: [ { name: 'John Doe', email: 'johndoe@gmail.com', role: 'Team Leader' }, { name: 'Jane Smith', email: 'janesmith@gmail.com', role: 'Editor'}, { name: 'Sam Johnson', email: 'samjohnson@gmail.com', role: 'Commenter' }]},
-        { number: 2, members: [ { name: 'Doe John', email: 'johndoe@gmail.com', role: 'Team Leader' }, { name: 'Smith Jane', email: 'johndoe@gmail.com' }]},
-        { number: 3, members: [ { name: 'John Doe', email: 'johndoe@gmail.com', role: 'Team Leader' }, { name: 'Jane Smith', email: 'johndoe@gmail.com' }, { name: 'Sam Johnson', email: 'johndoe@gmail.com' }, {name: 'John John', email: 'johndoe@gmail.com'}]},
-        { number: 4, members: [ { name: 'Sakib Junaed', email: 'johndoe@gmail.com', role: 'Team Leader' },]},
-    ];
 
     const handleCreateJoinClick = async () => {
-
         const groupsColRef = collection(doc(db, 'courses', courseCode), 'groups')
         const groupsSnap = await getDocs(groupsColRef)
         const groupNums = groupsSnap.docs.map(doc => doc.id)
@@ -95,7 +84,8 @@ const AssignmentDetails = () => {
 
         const newGroupRef = doc(doc(db, 'courses', courseCode), 'groups', String(newGroupNum))
         await setDoc(newGroupRef, {
-            members: [{email: email, role: "team leader"}]
+            members: [{email: email, role: "team leader"}],
+            assignment: assignmentNumber
         })
 
         const userDocRef = doc(db, 'users', email)
@@ -107,7 +97,6 @@ const AssignmentDetails = () => {
     };
 
     const handleLeaveTeamClick = async () => {
-
         const userDoc = doc(db, 'users', email)
 
         await updateDoc(userDoc, {
@@ -322,7 +311,6 @@ const AssignmentDetails = () => {
     }
     
     const handleJoinGroupClick = async (teamNum) => {
-        
         const userDoc = doc(db, 'users', email)
 
         await updateDoc(userDoc, {
@@ -330,38 +318,30 @@ const AssignmentDetails = () => {
         })
 
         const groupDocRef = doc(db, 'courses', courseCode, 'groups', teamNum)
-
-    
         await updateDoc(groupDocRef, {
-            members: arrayUnion({email: email, role: "editor"})
+            members: arrayUnion({email: email, role: "editor"}),
         })
         
-
         window.location.reload();
-
-    }
-    const handleAddMemberClick = async (teamNum) => {
-        
-        const userDoc = doc(db, 'users', email)
-
-        await updateDoc(userDoc, {
-            [`courses.${courseCode}`] : teamNum
-        })
-
-        const groupDocRef = doc(db, 'courses', courseCode, 'groups', teamNum)
-
-    
-        await updateDoc(groupDocRef, {
-            members: arrayUnion(email)
-        })
-        
-
-        window.location.reload();
-
     }
 
-    const handleEnterEditorClick = () => {
-        navigate('/editor')
+    const handleEnterEditorClick = async() => {
+        const groupsRef = collection(db, 'courses', courseCode, 'groups');
+        const querySnapshot = await getDocs(groupsRef);
+        let found = false;
+
+        querySnapshot.forEach((doc) => {
+            const groupData = doc.data();
+            const members = groupData.members;
+
+            if (members && members[0] && members[0].email === email) {
+                found = true;
+            }
+        });
+
+        if (found) {
+            navigate(`/editor/${userTeamId}`);
+        }
     }
 
     function formatToEST(dateString) {
@@ -390,7 +370,7 @@ const AssignmentDetails = () => {
                     {courseCode}
                 </div>
                 <div className='assignmentNumber'>
-                    <h1>Assignment {assignmentNumber}: {assignmentDetails.title}</h1>
+                    <h1>{assignmentNumber}: {assignmentDetails.title}</h1>
                 </div>
                 <div className='assignmentDescription'>
                     Assignment Description
@@ -463,7 +443,7 @@ const AssignmentDetails = () => {
                 </div>
                 <div className='numberButtonsContainer'>
                     <div>
-                        Assignment {assignmentNumber}
+                        {assignmentNumber}
                     </div>
                     <div style={{marginLeft: '430px'}}>
                         <button className='enterEditorButton' onClick={() => handleEnterEditorClick()}>Enter Editor</button>

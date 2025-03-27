@@ -53,6 +53,7 @@ function App() {
 
 						{/* Editor routes */}
 						<Route path="/editor" element={<EditorPage />} />
+						<Route path="/editor/:sessionID" element={<EditorPage />} />
 
 						{/* Fallback to redirect to SignUp if any unmatched route */}
 						<Route path="*" element={<Navigate to="/signup" replace />} />

@@ -1,13 +1,16 @@
-import React, { useEffect, useRef, memo } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Terminal } from 'xterm';
 import { FitAddon } from 'xterm-addon-fit';
 import 'xterm/css/xterm.css';
 
 const TerminalComponent = ({ serverAddress, onServerAddressChange }) => {
   const terminalRef = useRef(null);
-  const fitAddon = new FitAddon();
+  const terminalInstance = useRef(null);
+  const fitAddon = useRef(new FitAddon());
 
   useEffect(() => {
+    if (!terminalRef.current) return; // Ensure terminalRef is valid
+
     const terminal = new Terminal({
       cursorBlink: true,
       scrollback: 1000,
@@ -21,13 +24,22 @@ const TerminalComponent = ({ serverAddress, onServerAddressChange }) => {
       allowProposedApi: true,
     });
 
-    terminal.loadAddon(fitAddon);
+    terminalInstance.current = terminal;
+    terminal.loadAddon(fitAddon.current);
     terminal.open(terminalRef.current);
-    
-    const timeout = setTimeout(() => {
-      fitAddon.fit();
-      terminal.focus();
-    }, 10);
+
+    const fitTerminalSafely = () => {
+      if (document.visibilityState === 'visible' && fitAddon.current) {
+        try {
+          fitAddon.current.fit();
+        } catch (error) {
+          console.error('Error fitting terminal:', error);
+        }
+      }
+    };
+
+    // Ensure terminal resizes correctly after rendering
+    setTimeout(fitTerminalSafely, 100);
 
     const writePrompt = (term) => {
       term.write('\r\n\x1B[32m>\x1B[0m ');
@@ -67,16 +79,20 @@ const TerminalComponent = ({ serverAddress, onServerAddressChange }) => {
       }
     });
 
-    const handleResize = () => {
-      fitAddon.fit();
-      terminal.scrollToBottom();
-    };
-    window.addEventListener('resize', handleResize);
+    // Resize terminal **only when the tab is active**
+    const handleResize = () => fitTerminalSafely();
+    document.addEventListener('visibilitychange', fitTerminalSafely);
+    window.addEventListener('resize', fitTerminalSafely);
 
     return () => {
-      clearTimeout(timeout);
-      window.removeEventListener('resize', handleResize);
-      terminal.dispose();
+      document.removeEventListener('visibilitychange', fitTerminalSafely);
+      window.removeEventListener('resize', fitTerminalSafely);
+      
+      setTimeout(() => {
+        terminal.dispose();
+        terminalInstance.current = null;
+      }, 100)
+
     };
   }, [serverAddress]);
 

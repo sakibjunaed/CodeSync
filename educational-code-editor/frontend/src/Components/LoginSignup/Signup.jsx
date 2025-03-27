@@ -2,9 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './Signup.css';
 import bcrypt from 'bcryptjs';  // Import bcrypt for password hashing
-import { db } from '../../Firebase/firebase'; // Firebase Firestore initialization
 import { doc, setDoc, getDoc } from 'firebase/firestore';
 import { loginUser, createUser } from '../../Firebase/firebase';
+import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
+import { auth, db } from "../../Firebase/firebase";
 
 const Signup = (props) => {
   const [action, setAction] = useState("Sign in");
@@ -28,6 +29,74 @@ const Signup = (props) => {
       ...formData,
       [name]: value,
     });
+  };
+
+  const handleSignInClickGoogle = async () => {
+    const provider = new GoogleAuthProvider();
+    try {
+      const result = await signInWithPopup(auth, provider);
+      const user = result.user;
+  
+      // Check if user exists in Firestore
+      const userRef = doc(db, "users", user.email);
+      const userDoc = await getDoc(userRef);
+  
+      if (!userDoc.exists()) {
+        setErrors("No account found. Please sign up first.");
+        return;
+      }
+  
+      const userData = userDoc.data();
+  
+      console.log("Google Sign-In successful.");
+      if (userData.isTeacher) {
+        navigate("/teacher/dashboard");
+      } else {
+        navigate("/student/dashboard", { state: { email: user.email } });
+      }
+    } catch (error) {
+      console.error("Google Sign-In error:", error.message);
+      setErrors("Error signing in with Google: " + error.message);
+    }
+  };
+
+  const handleSignUpClickGoogle = async () => {
+    const provider = new GoogleAuthProvider();
+    try {
+      const result = await signInWithPopup(auth, provider);
+      const user = result.user;
+  
+      // Check if user exists in Firestore
+      const userRef = doc(db, "users", user.email);
+      const userDoc = await getDoc(userRef);
+  
+      if (userDoc.exists()) {
+        setErrors("An account with this email already exists.");
+        return;
+      }
+  
+      // If new user, prompt for role selection (you might need a UI for this)
+      const isTeacher = window.confirm("Are you a teacher? Click OK for Yes, Cancel for No.");
+  
+      // Save user data to Firestore
+      await setDoc(userRef, {
+        firstName: user.displayName.split(" ")[0],
+        lastName: user.displayName.split(" ")[1] || "",
+        isTeacher,
+        password: "", // No password needed for Google Auth
+        courses: {},
+      });
+  
+      console.log("Google Sign-Up successful.");
+      if (isTeacher) {
+        navigate("/teacher/dashboard");
+      } else {
+        navigate("/student/dashboard", { state: { email: user.email } });
+      }
+    } catch (error) {
+      console.error("Google Sign-Up error:", error.message);
+      setErrors("Error signing up with Google: " + error.message);
+    }
   };
 
   const handleSignupClick = async () => {
@@ -91,11 +160,11 @@ const Signup = (props) => {
       setErrors("Both fields are empty");
       return;
     }
-    if (email.length === 0 && password.length != 0) {
+    if (email.length === 0 && password.length !== 0) {
       setErrors("The email field is empty");
       return;
     }
-    if (email.length != 0 && password.length === 0) {
+    if (email.length !== 0 && password.length === 0) {
       setErrors("The password field is empty");
       return;
     }
@@ -213,9 +282,9 @@ const Signup = (props) => {
 
         <div className="orText">or</div>
         {action === "Sign up" ? (
-          <button className="signupGoogle">Sign Up with Google</button>
+          <button className="signupGoogle" onClick={handleSignUpClickGoogle}>Sign Up with Google</button>
         ) : (
-          <button className="signupGoogle">Sign In with Google</button>
+          <button className="signupGoogle" onClick={handleSignInClickGoogle}>Sign In with Google</button>
         )}
 
         <div className="backuplogin">

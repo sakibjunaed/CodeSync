@@ -28,6 +28,7 @@ const CourseDetail = () => {
     const [projectData, setProjectData] = useState({ assignment: '', group: '' });
     const [newStudentEmail, setNewStudentEmail] = useState('');
     const [addStudentError, setAddStudentError] = useState('');
+    const [groups, setGroups] = useState([]);
 
     useEffect(() => {
         const fetchStudents = async () => {
@@ -72,14 +73,37 @@ const CourseDetail = () => {
             }
         };
 
+        const fetchGroups = async () => {
+            if (!projectData.assignment) {
+                setGroups([]); // Clear groups if no assignment is selected
+                return;
+            }
+
+            console.log(projectData.assignment)
+
+            try {
+                const groupsRef = collection(db, `courses/${courseName}/groups`);
+                const querySnapshot = await getDocs(groupsRef);
+                const fetchedGroups = querySnapshot.docs
+                    .map((doc) => ({ id: doc.id, ...doc.data() }))
+                    .filter((group) => group.assignment === projectData.assignment); // Filter by selected assignment
+
+                setGroups(fetchedGroups);
+            } catch (error) {
+                console.error('Error fetching groups:', error.message);
+            }
+        };
+
         fetchStudents();
         fetchAssignments();
         fetchSessions();
-    }, [courseName]);
+        fetchGroups();
+    }, [projectData.assignment, courseName]);
 
     const handleSessionToggle = () => setIsSessionOpen((prev) => !prev);
     const handleJoinProjectToggle = () => setIsJoinProjectOpen((prev) => !prev);
     const handleAddStudentToggle = () => setIsAddStudentModalOpen((prev) => !prev);
+    
 
     const goToAssignment = (assignmentName) => {
         navigate(`/teacher/${courseName}/${assignmentName.replace(/\s+/g, '-')}`);
@@ -87,6 +111,9 @@ const CourseDetail = () => {
     const goToCreateAssignment = () => {
         navigate(`/teacher/${courseName}/create-assignment`);
     };
+    const goToProject = () => {
+        navigate(`/editor/${projectData.group}`)
+    }
 
     const addStudent = async () => {
         setAddStudentError('');
@@ -153,7 +180,7 @@ const CourseDetail = () => {
             });
 
             await setDoc(sessionRef, {
-                code: '// Start coding here!',
+                code: '# Start coding here!',
                 participants: participantEmails,
             });
 
@@ -244,8 +271,11 @@ const CourseDetail = () => {
                                         className="course-input-join"
                                     >
                                         <option value="">Select Assignment</option>
-                                        <option value="Assignment 1">Assignment 1</option>
-                                        <option value="Assignment 2">Assignment 2</option>
+                                        {assignments.map((assignment) => (
+                                            <option key={assignment.id} value={assignment.assignmentName}>
+                                                {assignment.assignmentName}
+                                            </option>
+                                        ))}
                                     </select>
                                 </label>
                                 <label>
@@ -254,13 +284,17 @@ const CourseDetail = () => {
                                         value={projectData.group}
                                         onChange={(e) => setProjectData({ ...projectData, group: e.target.value })}
                                         className="course-input-join"
+                                        disabled={!projectData.assignment}
                                     >
                                         <option value="">Select Group</option>
-                                        <option value="Group A">Group A</option>
-                                        <option value="Group B">Group B</option>
+                                        {groups.map((group) => (
+                                            <option key={group.id} value={group.id}>
+                                                {group.id}
+                                            </option>
+                                        ))}
                                     </select>
                                 </label>
-                                <button className="join-project-btn">Join</button>
+                                <button className="join-project-btn" onClick={goToProject}>Join</button>
                             </div>
                         )}
                     </div>
