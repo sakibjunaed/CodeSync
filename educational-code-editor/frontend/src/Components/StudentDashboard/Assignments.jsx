@@ -55,7 +55,7 @@ const Assignments = () => {
                         {availableAssignments.map((number) => (
                                 <div key={number} className='assignmentBox'>
                                     <div className='assignmentTitle' onClick={() => handleDivClick(courseCode, number)}>
-                                        Assignment {number}
+                                       {number}
                                     </div>
                                 </div>
                             ))}

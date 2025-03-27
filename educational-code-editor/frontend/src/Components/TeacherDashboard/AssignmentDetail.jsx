@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { db } from '../../Firebase/firebase';
-import { doc, getDoc, deleteDoc } from 'firebase/firestore';
+import { doc, getDoc, deleteDoc, collection, getDocs } from 'firebase/firestore';
 
 import NavBar from 'Components/NavBar/NavBar';
 
@@ -12,12 +12,7 @@ const AssignmentDetail = () => {
     const { courseName, assignmentName } = useParams();
 
     const [assignmentData, setAssignmentData] = useState(null);
-
-    const groups = [
-        { groupNumber: 1, student1: 'smithjohn@gmail.com', student2: 'test3@gmail.com', submission: 'Submitted' },
-        { groupNumber: 2, student1: 'test1@gmail.com', student2: 'test4@gmail.com', submission: 'Pending' },
-        { groupNumber: 3, student1: 'test2@gmail.com', student2: 'test5@gmail.com', submission: 'Submitted' },
-    ];
+    const [groups, setGroups] = useState([]);
 
     // Fetch assignment data from Firestore
     useEffect(() => {
@@ -38,6 +33,33 @@ const AssignmentDetail = () => {
 
         fetchAssignmentData();
     }, [courseName, assignmentName]);
+
+    // Fetch groups data from Firestore
+    useEffect(() => {
+        const fetchGroupsData = async () => {
+            try {
+                const groupsRef = collection(db, 'courses', courseName, 'groups');
+                const querySnapshot = await getDocs(groupsRef);
+                const groupList = [];
+                
+                querySnapshot.forEach((doc) => {
+                    const groupData = doc.data();
+                    const members = groupData.members || [];
+                    
+                    groupList.push({
+                        groupNumber: doc.id,
+                        students: members.map(member => member.email)
+                    });
+                });
+                
+                setGroups(groupList);
+            } catch (error) {
+                console.error("Error fetching groups data:", error);
+            }
+        };
+
+        fetchGroupsData();
+    }, [courseName]);
 
     const handleEditAssignment = () => {
         navigate(`/teacher/${courseName}/${assignmentName.replace(/\s+/g, '-')}/edit-assignment`);
@@ -60,8 +82,7 @@ const AssignmentDetail = () => {
     };
 
     const goToGroup = (groupNumber) => {
-        const group = `group${groupNumber}`;
-        navigate(`/teacher/${courseName}/${assignmentName.replace(/\s+/g, '-')}/${group}`);
+        navigate(`/teacher/${courseName}/${assignmentName.replace(/\s+/g, '-')}/${groupNumber}`);
     };
 
     if (!assignmentData) {
@@ -124,14 +145,14 @@ const AssignmentDetail = () => {
                             </tr>
                         </thead>
                         <tbody>
-                            {groups.map((group, index) => (
-                                <tr key={index}>
+                            {groups.map((group) => (
+                                <tr key={group.groupNumber}>
                                     <td onClick={() => goToGroup(group.groupNumber)} style={{ cursor: 'pointer' }}>
                                         {group.groupNumber}
                                     </td>
-                                    <td>{group.student1}</td>
-                                    <td>{group.student2}</td>
-                                    <td>{group.submission}</td>
+                                    <td>{group.students[0] || ''}</td>
+                                    <td>{group.students[1] || ''}</td>
+                                    <td>{''}</td>
                                 </tr>
                             ))}
                         </tbody>

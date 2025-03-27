@@ -370,7 +370,7 @@ const AssignmentDetails = () => {
                     {courseCode}
                 </div>
                 <div className='assignmentNumber'>
-                    <h1>Assignment {assignmentNumber}: {assignmentDetails.title}</h1>
+                    <h1>{assignmentNumber}: {assignmentDetails.title}</h1>
                 </div>
                 <div className='assignmentDescription'>
                     Assignment Description
@@ -443,7 +443,7 @@ const AssignmentDetails = () => {
                 </div>
                 <div className='numberButtonsContainer'>
                     <div>
-                        Assignment {assignmentNumber}
+                        {assignmentNumber}
                     </div>
                     <div style={{marginLeft: '430px'}}>
                         <button className='enterEditorButton' onClick={() => handleEnterEditorClick()}>Enter Editor</button>

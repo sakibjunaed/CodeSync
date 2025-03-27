@@ -15,7 +15,7 @@ import '@szhsin/react-menu/dist/transitions/zoom.css';
 
 const EditorPage = () => {
   const { sessionID } = useParams(); // Get sessionID from URL
-  const [editorContent, setEditorContent] = useState('// Start coding here!');
+  const [editorContent, setEditorContent] = useState('# Start coding here!');
   const [serverAddress, setServerAddress] = useState('34.55.101.252');
   const [unsubscribe, setUnsubscribe] = useState(null);
   const debounceTimerRef = useRef(null); // <-- Use useRef for debounce timer
@@ -26,7 +26,7 @@ const EditorPage = () => {
 
     if (!sessionSnap.exists()) {
       await setDoc(sessionRef, {
-        code: '// Start coding here!',
+        code: '# Start coding here!',
       });
     } else {
       const sessionData = sessionSnap.data();
