@@ -180,7 +180,7 @@ const CourseDetail = () => {
             });
 
             await setDoc(sessionRef, {
-                code: '// Start coding here!',
+                code: '# Start coding here!',
                 participants: participantEmails,
             });
 
