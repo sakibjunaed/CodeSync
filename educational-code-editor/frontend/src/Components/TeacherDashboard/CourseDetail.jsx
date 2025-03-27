@@ -114,6 +114,9 @@ const CourseDetail = () => {
     const goToProject = () => {
         navigate(`/editor/${projectData.group}`)
     }
+    const goToLesson = (lessonId) => {
+        navigate(`/editor/${lessonId}`)
+    }
 
     const addStudent = async () => {
         setAddStudentError('');
@@ -386,7 +389,9 @@ const CourseDetail = () => {
                         <tbody>
                             {sessions.map((session) => (
                                 <tr key={session.id}>
-                                    <td>{session.id}</td>
+                                    <td onClick={() => goToLesson(session.id)}
+                                        style={{ cursor: 'pointer' }} 
+                                    >{session.id}</td>
                                     <td>{session.startDateTime}</td>
                                     <td>{session.endDateTime}</td>
                                 </tr>
