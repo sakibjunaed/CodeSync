@@ -19,10 +19,11 @@ class EditorPage extends Component {
       sessionId: '', 
       editorContent: '// Start coding here!',
       serverAddress: '34.55.101.252', 
+      curFileName: 'NewUser.py', 
     };
     this.unsubscribe = null;
   }
-
+  
   handleJoinSession = async (sessionId) => {
     this.setState({ sessionId });
 
@@ -70,13 +71,13 @@ class EditorPage extends Component {
   };
 
   saveChanges = async (value) => {
-    const { sessionId, serverAddress } = this.state;
+    const { sessionId, serverAddress, curFileName } = this.state;
     if (sessionId) {
       const sessionRef = doc(db, "sessions", sessionId);
       await updateDoc(sessionRef, { code: value });
     }
 
-    this.sendTextToServer(value, "NewUser.txt", serverAddress);
+    this.sendTextToServer(value, curFileName, serverAddress);
   };
 
   handleEditorChange = (value) => {
@@ -95,6 +96,10 @@ class EditorPage extends Component {
     this.setState({ serverAddress: newAddress });
   };
 
+  handleCurFileNameChange = (newName) => {
+    this.setState({ curFileName: newName });
+  };
+
   render() {
     const { editorContent, serverAddress } = this.state;
 
@@ -105,7 +110,11 @@ class EditorPage extends Component {
         </div>
         
         <div className="editor-container">
-          <MenuBar onJoinSession={this.handleJoinSession} />
+          <MenuBar 
+            onJoinSession={this.handleJoinSession}
+            onCurFileNameChange={this.handleCurFileNameChange}
+            curFileName={this.state.curFileName}
+          />
           <Editor
             height="100%"
             defaultLanguage="python"
