@@ -60,7 +60,9 @@ const EditAssignment = () => {
             );
 
             // Check if the assignment name has changed
-            if (assignmentName !== assignmentData.assignmentName) {
+            const isNameChanged = assignmentName !== assignmentData.assignmentName;
+    
+            if (isNameChanged) {
                 const newAssignmentRef = doc(
                     db,
                     "courses",
@@ -68,18 +70,27 @@ const EditAssignment = () => {
                     "assignments",
                     assignmentData.assignmentName.replace(/\s+/g, " ")
                 );
+    
+                // Copy existing data (to avoid losing fields)
+                const oldAssignmentSnap = await getDoc(oldAssignmentRef);
+                if (!oldAssignmentSnap.exists()) {
+                    alert("Assignment not found!");
+                    return;
+                }
+                const oldData = oldAssignmentSnap.data();
+    
+                // Delete the old document
+                await deleteDoc(oldAssignmentRef);
 
-                // Create a new document with the updated assignment name
+                // Create a new document with merged data
                 await setDoc(newAssignmentRef, {
+                    ...oldData, // Preserve other fields
                     assignmentName: assignmentData.assignmentName,
                     numberOfStudents: Number(assignmentData.numberOfStudents),
                     startDate: assignmentData.startDate,
                     endDate: assignmentData.endDate,
                     description: assignmentData.description,
                 });
-
-                // Delete the old document
-                await deleteDoc(oldAssignmentRef);
             } else {
                 // Update the existing document if the name hasn't changed
                 await updateDoc(oldAssignmentRef, {
@@ -90,14 +101,14 @@ const EditAssignment = () => {
                     description: assignmentData.description,
                 });
             }
-
+    
             alert("Assignment updated successfully!");
             navigate(`/teacher/${courseName}`);
         } catch (error) {
             console.error("Error updating assignment:", error);
             alert("Failed to update assignment. Please try again.");
         }
-    };
+    };    
 
     const handleInputChange = (field, value) => {
         setAssignmentData((prevData) => ({
