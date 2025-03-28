@@ -14,8 +14,8 @@ const Lessons = () => {
         navigate(`/student/${courseCode}/assignments`, { state: { courseCode, email } });
     };
 
-    const handleEnterEditorClick = () => {
-        navigate('/editor')
+    const handleEnterEditorClick = (lesson) => {
+        navigate(`/editor/${lesson}`)
     }
 
     const [lessons, setLessons] = useState([]);
@@ -89,7 +89,7 @@ const Lessons = () => {
                                     <div className='lessonTitle'>
                                         {lesson.name}
                                     </div>
-                                    <button className='button' onClick={() => handleEnterEditorClick()}>
+                                    <button className='button' onClick={() => handleEnterEditorClick(lesson.name)}>
                                         Enter editor
                                     </button>
                                 </div>
@@ -105,7 +105,7 @@ const Lessons = () => {
                                             Live: {lesson.name}
                                         </div>
                                         <div>
-                                            <button className='button' onClick={() => handleEnterEditorClick()}>
+                                            <button className='button' onClick={() => handleEnterEditorClick(lesson.name)}>
                                                 Enter editor
                                             </button>
                                         </div>
