@@ -14,8 +14,8 @@ const Lessons = () => {
         navigate(`/student/${courseCode}/assignments`, { state: { courseCode, email } });
     };
 
-    const handleEnterEditorClick = () => {
-        navigate('/editor')
+    const handleEnterEditorClick = (lesson) => {
+        navigate(`/editor/${lesson}`)
     }
 
     const [lessons, setLessons] = useState([]);
@@ -89,7 +89,7 @@ const Lessons = () => {
                                     <div className='lessonTitle'>
                                         {lesson.name}
                                     </div>
-                                    <button className='button' onClick={() => handleEnterEditorClick()}>
+                                    <button className='button' onClick={() => handleEnterEditorClick(lesson.name)}>
                                         Enter editor
                                     </button>
                                 </div>
@@ -98,8 +98,20 @@ const Lessons = () => {
                     <div className='nextSessionsTitle'>
                         Live & Upcoming Sessions
                     </div>
-                    <div className='nextSessionsContainer'>    
-                        {lessons.filter(lesson => new Date(lesson.endTime) >= new Date()).map((lesson) => (
+                    <div className='nextSessionsContainer'>
+                        {lessons.filter(lesson => new Date(lesson.endTime) >= new Date() && new Date(lesson.startTime) <= new Date()).map((lesson) => (
+                                    <div className='nextSessionBox'>
+                                        <div className='lessonTitle'>
+                                            Live: {lesson.name}
+                                        </div>
+                                        <div>
+                                            <button className='button' onClick={() => handleEnterEditorClick(lesson.name)}>
+                                                Enter editor
+                                            </button>
+                                        </div>
+                                    </div>
+                        ))}    
+                        {lessons.filter(lesson => new Date(lesson.endTime) >= new Date() && new Date(lesson.startTime) >= new Date()).map((lesson) => (
                                 <div className='nextSessionBox'>
                                     <div className='lessonTitle'>
                                         {lesson.name}
@@ -108,7 +120,7 @@ const Lessons = () => {
                                         Starting: {formatToEST(lesson.startTime)}
                                     </div>
                                 </div>
-                            ))}
+                        ))}
                     </div>
                 </div>
             </div>
