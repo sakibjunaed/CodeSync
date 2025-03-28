@@ -141,7 +141,7 @@ const TerminalComponent = ({ serverAddress, onServerAddressChange }) => {
       <div
         ref={terminalRef}
         style={{
-          height: '500px',
+          height: '210px',
           width: '100%',
           backgroundColor: '#1e1e1e',
           borderRadius: '5px',

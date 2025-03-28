@@ -22,6 +22,7 @@ const FileExplorer = ({serverAddress}) => {
 
   async function fetchFilesAndBuildTree() {
     try {
+      console.log(serverAddress)
       const lines = await runCommandSilently(serverAddress, "ls");
       const lineSplitted = lines.split("\r\n");
       const lineFiltered = lineSplitted.filter(filename => filename.endsWith(".py"));
@@ -52,8 +53,10 @@ const FileExplorer = ({serverAddress}) => {
     async function loadFiles() {
       const newFiles = await fetchFilesAndBuildTree();
       setFiles(newFiles);
+      console.log(newFiles)
 
       // TODO: 10 seconds refresh is very very aggressive
+      // Consider a websocket design by updating serverListener later down the line
       timerId = setTimeout(loadFiles, 10000);
     }
 
@@ -75,7 +78,6 @@ const FileExplorer = ({serverAddress}) => {
 
   const handleFileClick = (fileName) => {
     console.log(`File clicked: ${fileName}`);
-    runCommandSilently(serverAddress, "ls");
   };
 
   const renderFiles = (files) =>
@@ -116,12 +118,6 @@ const FileExplorer = ({serverAddress}) => {
               onClick={() => handleFileClick(file.name)}
               className="file-name"
             />
-            <IconButton
-              className="close-btn"
-              onClick={() => console.log(`Close ${file.name}`)}
-            >
-              <CloseIcon fontSize="small" />
-            </IconButton>
           </ListItem>
         )}
       </React.Fragment>
